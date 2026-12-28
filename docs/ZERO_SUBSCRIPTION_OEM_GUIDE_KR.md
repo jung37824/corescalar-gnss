@@ -9,7 +9,7 @@
 | 부품 항목 | 필수 · 권장 사양 | 설계 및 BOM 포인트 |
 | :--- | :--- | :--- |
 | **GNSS 모듈** | L1 + L2/L5 + **E6 / L6 전대역** (Galileo HAS E6-B · QZSS L6E/L6D · KASS/SBAS 수신), 1~5 Hz Raw 관측치 + RF 간섭 지표 출력 | 구형 L1/L2 전용 칩(ZED-F9P 등)은 E6/L6 미지원. 호환 모듈 예시: **u-blox ZED-X20P**, **Septentrio mosaic-X5 / G5 P3·P3H**, **Unicore UM980/UM982**, **Quectel LG290P** |
-| **GNSS RF 안테나** | **L1 / L2 / L5 / E6·L6 전대역** 능동 안테나 (25~35 dB, 축비 <= 3 dB); 이중 안테나 선택 시 0.5~2.0 m 강체 기선 | 1278.75 MHz(E6/L6)를 차단하는 구형 L1/L2 안테나는 교체 필수 |
+| **GNSS RF 안테나** | **L1 / L2 / L5 / E6·L6 전대역** 능동 안테나 (25-35 dB, 축비 <= 3 dB); 이중 안테나 선택 시 0.5-2.0 m 강체 기선 | 1278.75 MHz(E6/L6)를 차단하는 구형 L1/L2 안테나는 교체 필수 |
 | **6축 MEMS IMU** | **100 Hz 이상** (SPI 연결), GNSS 안테나와 강체 고정 (레버암 1 cm 이내 실측 및 장착각 정렬) | 등급 1(일반 관제 `Add-On + Nav Pro`)은 생략 가능; 등급 2(도심 스파이크 억제·항재밍 `3-Engine Suite`)는 필수 |
 | **호스트 MCU / AP** | 32/64-bit MCU (Cortex-M7/M33/R5, FP64 권장) 또는 Linux SoC; **정적 SRAM 106~437 KB** (**동적 힙 0 B**, 최대 스택 <= 784 B) | 순수 ISO C99, `libstdc++` 및 OS 미의존 — 기존 제어 MCU 직접 탑재 |
 | **LTE 통신 모뎀** | **무통신 보정료 0원 모델은 제거 가능** (모뎀 BOM·유심·월 통신비 동시 절감) | 국내 기존 LTE 단말은 국토지리정보원(NGII) 무료 NTRIP 백업 병행 가능 |
