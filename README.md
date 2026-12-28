@@ -191,5 +191,4 @@ All-in-one `73.69 KB` (`75,456 B`) pure C99 multi-protocol stream framer (`UBX`,
 - **Company:** CoreScalar Inc. (Republic of Korea) — *NVIDIA Inception Program Member*
 - **Email:** `k.jung@corescalar.com`
 - **Website:** https://corescalar.com
-- **ORCID:** https://orcid.org/0009-0007-7283-2083
 - **IP Notice:** Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.
