@@ -1,0 +1,7 @@
+track,cs_brdc_p50_m,cs_brdc_rms_m,cs_prec_avail_pct,cs_prec_p50_m,cs_prec_rms_m,rtklib_prec_avail_pct,rtklib_prec_p50_m,rtklib_prec_rms_m
+nagoya/run1,2.29,10.20,98.7,0.97,6.57,76.9,1.14,11.48
+nagoya/run2,1.77,13.95,99.8,1.07,7.38,65.0,1.54,9.50
+nagoya/run3,2.12,11.51,100.0,1.51,3.25,66.5,1.84,6.58
+tokyo/run1,1.91,5.77,99.7,0.59,3.39,67.0,1.32,12.38
+tokyo/run2,1.85,3.80,99.7,0.42,2.00,86.0,1.53,12.11
+tokyo/run3,1.09,5.82,100.0,0.40,1.19,94.8,1.96,2.38

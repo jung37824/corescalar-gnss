@@ -1,161 +1,195 @@
-# CoreScalar Unified GNC Suite (v1.1.1)
+# CoreScalar Zero-Subscription GNSS Navigation Suite
 
-Unified public verification repository presenting all three frozen CoreScalar C99 flight engines—**LEO RTOD v1.1.0** (`0x00010100`), **OISL v1.0.0** (`0x00010000`), and **ADCS v1.1.0** (`0x00010100`)—alongside the integrated **Unified GNC Suite v1.1.1** linked through the header-only bridge `cs_adcs_gnc_bridge.h`. All evaluations run with **zero dynamic heap allocation** and **zero core modifications** (`27/27 SHA-256 MATCH`).
+**Languages:** **English** | [한국어 (Korean)](README_KR.md)
 
-## 1. Engine Portfolio & Resource Summary
+**Eliminate Recurring GNSS Correction Fees ($0/mo) and RTK Cellular Modems — Pure ISO C99, Zero-Heap On-Device Positioning (`Nav v1.4.8`), Tightly-Coupled Anti-Jamming ESKF (`v1.1.2`), and Multi-Protocol Dual-Antenna Add-On (`v1.0.0`)**
 
-| Component | ABI Version | Static SRAM (Pro / Lite) | Max Stack | Nominal Timing (Avg / P99) | Dynamic Heap |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| LEO RTOD v1.1.0 (`libcs_leo`) | `0x00010100` | 139,712 B (136.44 KB) / 48,256 B (47.12 KB) | N/A | 1,278.2 / 1,464.2 us (Pro 24h) | 0 |
-| OISL v1.0.0 (`libcs_oisl`) | `0x00010000` | 22,440 B stripped binary (5 symbols) | N/A | 14.19 / 16.68 us (2-Way 4 calls) | 0 |
-| ADCS v1.1.0 (`libcs_adcs`) | `0x00010100` | 8,256 B / 4,608 B | 976 B (budget 1,024 B) | 2.785 / 5.605 us (`Real_A` 3-orb) | 0 |
-| Unified Suite v1.1.1 (3-engine) | Integrated | 148,056 B (144.59 KB) / 52,952 B (51.71 KB) | Bounded | Real-time 10 Hz ADCS / 0.1 Hz RTOD | 0 |
+Developed by **CoreScalar Inc.** *(NVIDIA Inception Program Member)* | Patent Pending
 
-- **Core Immutability**: `27/27 SHA-256 MATCH` across all public headers and frozen engine cores.
-- **Heap Audit**: `total_3engine_heap_calls == 0` (verified via `-Wl,--wrap=malloc/calloc/realloc/free`).
-- **Validation Gates**: Gate A (Suite-4 Pro 3-date regression), Gate B (`MAG1B` reference & sensor noise consistency), and Gate C (symmetric A/B ablation) — **ALL PASS**.
+[![Language](https://img.shields.io/badge/Language-ISO%20C99%20(Strict)-blue.svg)](#2-unified-3-engine-architecture--memory-footprint)
+[![Dynamic Heap](https://img.shields.io/badge/Dynamic%20Heap-0%20Bytes%20(Audited)-brightgreen.svg)](#2-unified-3-engine-architecture--memory-footprint)
+[![Zero-Sub Wins](https://img.shields.io/badge/Zero--Sub%20vs%20Paid-6%2F6%20Tracks%20Won-brightgreen.svg)](#1-zero-subscription-0-vs-paid-corrections--real-world-benchmark)
+[![Availability](https://img.shields.io/badge/Urban%20Availability-100.0%25-brightgreen.svg)](#1-zero-subscription-0-vs-paid-corrections--real-world-benchmark)
+[![Anti-Jamming](https://img.shields.io/badge/Attack%20C%20C3%20Suppression-100%25%20(60%2F60)-blue.svg)](#32-corescalar-gnssins-eskf-v112--standalone-anti-jamming--anti-spoofing)
 
-## 2. Standalone Engine Benchmarks
+> **Public Benchmark, Architecture & ABI Repository:**
+> CoreScalar's core algorithms and parsers are proprietary, patent-pending OEM software. **No internal source code (`src/*`) or compiled binaries are hosted here.** This repository publishes verified real-world benchmarks (PPC-Dataset 6 urban tracks, Norway JammerTest 2024 EW suite, real 84.55 MB u-blox ZED-F9P `.ubx` logs), 300 DPI charts, OEM zero-subscription hardware guides, public C99 ABI headers, and integration skeletons. Qualified engineering teams may request a **serialized, AES-256 encrypted evaluation binary SDK** at **`k.jung@corescalar.com`** — see [`docs/EVALUATION_REQUEST.md`](docs/EVALUATION_REQUEST.md).
 
-### 2.1 LEO RTOD v1.1.0 (`docs/leo_oisl/`)
+---
 
-Real-time onboard orbit determination engine in C99 supporting dual-frequency ionosphere-free (`LEO-Pro`, `GGM05S` 60x60) and ultra-low-SRAM single-frequency `GRAPHIC` (`LEO-Lite`, `GGM05S` 10x10) modes with zero dynamic heap allocation.
+## Why Zero-Subscription ($0) GNSS Navigation?
 
-**24-Hour Continuous Real-Flight & Live IGS-RTS Benchmark (`2023-06-30`, GRACE-FO C, 8,563 observed / 8,640 nominal epochs)**
+Outside of specialized **1–5 cm survey-grade RTK** applications, commercial fleet trackers, micromobility vehicles, delivery/patrol robots, and industrial UAVs pay recurring monthly fees for **basic paid correction services (DGNSS or commercial global PPP/SSR)** and **cellular data plans** solely because standard GPS (3–5 m open-sky / 10–30 m urban) is inadequate.
 
-| Scenario | 3D RMS | R / T / N RMS | P95 3D | Convergence | Avg / P99 Latency | Static SRAM |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| R1 Pro 60x60 IGS Final + ANTEX | 0.0513 m | 0.0291 / 0.0347 / 0.0241 m | 0.0864 m | 90.0 s | 1,278.2 / 1,464.2 us | 139,712 B |
-| R2 Pro 60x60 CNES Live IGS-RTS | 0.0894 m | 0.0591 / 0.0583 / 0.0331 m | 0.1534 m | 40.0 s | 1,264.5 / 1,429.3 us | 139,712 B |
-| R3 Pro 60x60 GPS BRDC Autonomous | 0.8897 m | 0.4905 / 0.7178 / 0.1891 m | 1.723 m | 140.0 s | 357.4 / 414.9 us | 139,712 B |
-| R4 Lite 10x10 CNES Live IGS-RTS | 0.8347 m | 0.5964 / 0.4445 / 0.3787 m | 1.4316 m | 2,980.0 s | 131.9 / 156.7 us | 48,256 B |
-| R5 Lite 10x10 GPS BRDC Autonomous | 2.2525 m | 1.32 / 1.3607 / 1.2165 m | 3.7891 m | Bounded | 76.8 / 93.8 us | 48,256 B |
+CoreScalar combines **free-to-air satellite augmentation** (**Galileo HAS E6-B**, **QZSS MADOCA-PPP L6E / CLAS L6D**, **SouthPAN**, **regional SBAS**) with three frozen, zero-heap pure C99 on-device engines:
 
-Note: Single offline playback WCET spike (`88,430.1 us` R1, `87,208.2 us` R2, `17,057.1 us` R3, `6,006.3 us` R4, `1,199.7 us` R5) occurs only on the epoch resuming after GRACE-FO's real 780 s (13 min) `GPS1B` outage when batch-integrating 78x nominal 10 s intervals in one call. Under fixed-rate RTOS stepping, single-tick timing stays bounded by nominal P99 (`<= 1.46 ms` Pro / `<= 0.16 ms` Lite).
+1. **Zero Recurring Subscription & Optional Zero Cellular BOM:** Achieve **15–30 cm open-sky** and **sub-meter to ~1.5 m urban** accuracy with **$0 correction fees** and no mandatory cellular correction modem.
+2. **100% Urban Availability & Overpass Spike Suppression:** Beat paid standalone DGNSS/PPP on **6/6 real urban driving tracks**, eliminating the 5–35% urban dropouts and 40–199 m overpass spikes typical of standalone GNSS receivers.
+3. **Deterministic Embedded Footprint & Anti-Jamming Safety:** Runs directly on existing host MCUs (**106–437 KB static SRAM**, **0 B dynamic heap**, **0 B `.data/.bss`**, zero `libstdc++`, max stack `<= 784 B`) with built-in jamming/spoofing defense and dual-antenna `-8` Fail-Safe gating.
 
-**6-Hour Master Specification (`2023-06-30`, 00:00-06:00 GPST, 2,161 epochs)**
+---
 
-| Profile | 3D RMS | R / T / N RMS | P95 3D | Convergence | Avg / WCET |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| LEO-Pro Precise + ANTEX (60x60) | 0.0499 m | 0.0252 / 0.038 / 0.0202 m | 0.093 m | 90.0 s | 1,265.5 / 1,600.4 us |
-| LEO-Pro BRDC Autonomous (60x60) | 0.8673 m | 0.5142 / 0.6629 / 0.2201 m | 1.7326 m | 140.0 s | 363.8 / 535.5 us |
-| LEO-Pro BRDC Low-Latency (40x40) | 0.9392 m | 0.5281 / 0.6976 / 0.3413 m | 1.8841 m | 140.0 s | 240.9 / 319.8 us |
-| LEO-Lite Precise + ANTEX (10x10) | 0.6712 m | 0.5344 / 0.3849 / 0.1293 m | 1.2555 m | 2,440.0 s | 125.7 / 183.0 us |
-| LEO-Lite BRDC Autonomous (10x10) | 1.7718 m | 0.9655 / 1.0612 / 1.0397 m | 3.0476 m | Bounded | 71.5 / 134.7 us |
+## 1. Zero-Subscription ($0) vs. Paid Corrections — Real-World Benchmark
 
-**Physics & Reference Frame Ablation (S1-S7, 6h GRACE-FO C)**
-- **Total 3D RMS Reduction**: `0.3946 m` (S1 initial baseline 40x40) -> `0.3751 m` (S2 + Solid Earth Tides) -> `0.3738 m` (S3 + Phase Wind-up) -> `0.2104 m` (S4 60x60) -> `0.075 m` (S5 + IGS20 TX PCO Alignment) -> `0.061 m` (S6 + IGS20 TX Nadir PCV) -> `0.0499 m` (S7 final 60x60 tuned) — **`-87.35%`**.
-- **Radial Bias Reduction**: `14.89 cm` (S4) -> `-0.54 cm` (S7).
+Evaluated on the public **PPC-Dataset** (6 real urban-to-open-sky driving tracks across Nagoya and Tokyo, 1 Hz synchronized evaluation) with **zero base station (`base_pos_valid = 0`)** on CoreScalar configurations.
 
-**Synthetic Full-Orbit & Fault-Tolerance Stress Audit (`500 km LEO`, 95 min, 7/7 regression suites PASS)**
-- **300 s GNSS Outage Clock Coasting**: `0.02 m` drift (ON) vs `0.71 m` (OFF) — `35.5x` (synthetic full-orbit) / `6.3x` (elliptical `e=0.04`) improvement.
-- **Fault Injection (50 m code outlier + 15-cyc slip)**: Post-fault 3D RMS `0.016 m` (Pro) / `0.349 m` (Lite).
-- **Impulsive 5 m/s Orbit Maneuver**: Recovery time `5.0 s`, post-burn 3D RMS `0.0073 m`.
+> **Conservative Fairness Protocol:** To avoid overstating performance, the paid PPP baseline (`PAID_PPP_RTKLIB`) received **noiseless** post-processed Final SP3/CLK orbits, whereas CoreScalar `$0` configurations intentionally injected **Galileo HAS / QZSS MADOCA-PPP equivalent correlated SISRE noise** (`sigma_orb = 0.05 m`, `sigma_clk = 0.08 m`, `tau = 300 s`, seed `20261226`).
 
-![LEO RTOD Executive Scorecard](docs/leo_oisl/fig1_executive_scorecard.png)
-![LEO RTOD 24h Stability and RTN](docs/leo_oisl/fig2_24h_stability_and_rtn.png)
-![LEO RTOD Precision Progression and Latency](docs/leo_oisl/fig4_precision_progression_and_latency.png)
+![Zero-Subscription vs Paid Corrections 6-Track P50 & 2D RMS](docs/charts/fig1_zero_sub_vs_paid_6track_p50_rms.png)
 
-### 2.2 OISL v1.0.0 (`docs/leo_oisl/`)
+### 1.1 Executive 6-Track Comparison Summary (1 Hz Clean)
 
-Optical inter-satellite link range/range-rate and two-way constellation time-synchronization module (`libcs_oisl.so`, `22,440 B` stripped binary, `5` exported C99 symbols, `0` heap calls).
+| Configuration (6 Tracks, 1 Hz Clean) | Subscription / Cellular | Output Availability | 1 Hz P50 Range (6 Tracks) | 1 Hz 2D RMS Range (6 Tracks) | Max Urban Spike (Tokyo run1 / run2) | Key Result |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Paid Basic DGNSS** (`RTKLIB DGNSS`, base station) | **Paid** | `98.4–100%` | `1.42–6.23 m` | `6.86–36.88 m` | `593.6 m / 39.8 m` | Typical paid code-differential terminal |
+| **Paid Final PPP** (`RTKLIB Final PPP`, noiseless) | **Paid** | `65.0–94.8%` | `1.14–1.96 m` | `2.38–12.38 m` | `152.2 m / 199.5 m` | Typical paid global PPP/SSR standalone |
+| **Paid RTK Standalone Ref.** (`2E_IO_NAV`, base) | **Paid** | Fix `5.2–38.5%`* | `0.27–1.13 m` | `3.58–27.61 m` | `—` | Urban dropout ref. *(1–5 cm survey RTK excluded)* |
+| **CoreScalar $0 Standard** (`Add-On + Nav Pro`, IMU-less) | **$0** | **`100.0%`** | **`0.53–1.31 m`** *(mean 0.93 m)* | **`1.50–8.73 m`** *(mean 4.60 m)* | `160.0 m / 42.8 m` | **Wins 6/6 tracks vs. Paid DGNSS & Paid PPP** |
+| **CoreScalar $0 Resilient** (`3-Engine Suite`, 6-axis IMU) | **$0** | **`100.0%`** | `0.61–12.95 m` *(Tokyo 0.61–1.56 m)* | Tokyo **`1.58–5.12 m`** *(Nagoya 11.5–26.6 m)* | **`9.45 m / 11.87 m`** | **Best Tokyo spike suppression · C3 Jam 10/10 (100%)** |
 
-**6-Hour GRACE-FO `LRI1B` Real-Flight & Sync Audit (`2023-06-30`, 10,801 epochs @ 0.5 Hz, `1064.5 nm` / `281.63 THz`)**
+*\*Note: `PAID_RTK_STANDALONE_REF` reports `RTK-Fixed %` (`5.19–38.52%`), not total output availability. Full 49-row CSV in [`benchmarks/ppc_6track_paid_vs_zerobase_summary.csv`](benchmarks/ppc_6track_paid_vs_zerobase_summary.csv) and full report in [`benchmarks/paid_vs_zerobase_benchmark_report.md`](benchmarks/paid_vs_zerobase_benchmark_report.md).*
 
-| Metric | Value | Notes |
-| :--- | :---: | :--- |
-| Baseline Range (mean / min / max) | 170.9294 / 170.6194 / 171.2835 km | GRACE-FO C/D |
-| Earth Shapiro Delay (mean / min / max) | 0.2208 / 0.22 / 0.2216 mm | 2-Way link |
-| Point-Ahead Angle (mean / max) | 1.2647 / 1.2707 urad | Optical link pointing |
-| 2-Way Range-Rate Residual (ON) | RMS 4.2889 / P95 7.9801 / Max 16.0251 um/s | vs `LRI1B` |
-| 1-Way Range-Rate Residual (ON vs OFF) | 4.2753 vs 7.5592 um/s (`-43.44%`) | P95 7.8962 vs 14.8525 um/s |
-| CPU Timing (2-Way, 4 calls) | Avg 14.19 / P95 16.68 / Max 36.92 us | `0` heap calls |
-| Deterministic Sync (25 ms / 50 ms) | 0.0 ps error / 0.0 um residual | vs naive 181.3 / 253.7 ns |
-| Monte Carlo Sync (1,000 trials, 1 ps / 1 cm) | 0.691 ps RMS / 0.2188 mm 2-Way range RMS | 1.632 us avg per call |
+![Zero-Subscription Availability & Urban Spike Suppression](docs/charts/fig2_zero_sub_availability_and_spikes.png)
 
-![OISL LRI1B Validation](docs/leo_oisl/fig3_oisl_lri1b_validation.png)
+### 1.2 Two-Track OEM Product Positioning & Honest Disclosures
 
-### 2.3 ADCS v1.1.0 (`docs/adcs/`)
+- **Track A — General Telematics & Mobility (`Add-On + Nav Pro`, ~336 KB SRAM, IMU-less):** Wins **6/6 tracks** against both `PAID_DGNSS` and `PAID_PPP` with **100% availability** and `0.53–1.31 m` P50 (`0.43–0.44 m` open-sky on `tokyo/run2`). Ideal for trackers, shared micromobility, and existing boards without an IMU.
+- **Track B — Urban Overpass & Anti-Jamming Resilience (`3-Engine Full Suite`, ~437 KB SRAM, 6-axis IMU):** Cuts `tokyo/run2` worst-case spike from `199.5 m` (Paid PPP) / `42.8 m` (GNSS-only) down to **`11.87 m`** (`tokyo/run1`: `593.6 m / 160.0 m -> 9.45 m`) and suppresses **10/10 (100%)** Attack C `C3` jamming epochs on all 6 tracks.
+- **Optional Dual-Antenna (`CS_ZERO_2ANT`):** Engineered for **static/low-speed true-North Yaw lock** and **instant `-8` Fail-Safe spoofing rejection**, not universal open-sky absolute error reduction (`tokyo/run3` improved `5.12 -> 4.69 m`, while `nagoya/run2` regressed `26.63 -> 44.66 m`; calibrated IMU boresight required).
+- **Transparent Engineering Disclosures:**
+  1. **Market Boundary:** Explicitly excludes replacing 1–5 cm open-sky survey/geodetic RTK subscriptions (except in Japan via free QZSS CLAS or regions with verified free public NTRIP).
+  2. **Nagoya Urban Canyon 4-Gate Behavior:** On `nagoya/run1–3`, severe urban canyon multipath induced standalone ESKF drift, causing the conservative 15 m 4-gate safety arbiter to cap 1 Hz PPP adoption at `14.54–45.82%` (vs. `61.03–77.50%` in Tokyo), resulting in higher RMS for `3-Engine` than `Add-On + Nav Pro`.
+  3. **Initial Convergence (0–5 min):** Free satellite SSR requires ~2–5 min to reach 15–30 cm steady state, but **outputs continuously from t = 0 s**: `0–30 s` (`1.0–2.0 m` broadcast/SBAS) -> `30 s–1 min` (`0.5–1.2 m`, paid DGNSS class) -> `1–2 min` (`0.3–0.6 m`). On `tokyo/run2` Warm Start, `CS_ZERO_NAV_ONLY` reached `0.50 m` in `10 s` and `0.30 m` at `56 s`.
+  4. **Pre-EVK Archive Baseline:** Benchmark uses CODE MGEX archive SP3/CLK/OSB + `igs20.atx` PCO + phase wind-up with real-time SISRE noise injection (not live RF E6/L6 broadcasts). See [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md) for next-gen E6/L6 hardware BOMs (`ZED-X20P`, `mosaic-X5/G5`, `UM980/UM982`, `LG290P`) and 8-region free augmentation maps.
 
-Embedded attitude determination and control engine (`libcs_adcs`) featuring a 6D/9D MEKF with disturbance observer, low-rate star-tracker gyro FDIR, `8,256 B` Pro / `4,608 B` Lite static SRAM, `976 B` max per-function stack (`1,024 B` budget), and `0` heap calls.
+---
 
-**Real GFZ ISDC GRACE-FO L1B Flight Replay & SIL Validation (`2023-06-30`)**
+## 2. Unified 3-Engine Architecture & Memory Footprint
 
-| Campaign | Profile | Overall RMS | Holdout / Post-9D RMS | Gyroless Switch | Avg / P99 WCET | Rejects |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Real_A_3orb_10s_holdout` | ADCS-Pro | 1.2566 arcsec | 1.2736 arcsec (ST 1.0913") | N/A | 2.785 / 5.605 us | 0 |
-| `Real_A_24h_10s_holdout` | ADCS-Pro | 2.2446 arcsec | 2.2554 arcsec (ST 2.1448") | N/A | 2.775 / 5.522 us | 12 |
-| `Real_A_3orb_1Hz_ref` | ADCS-Pro | 0.6636 arcsec | ST obs 0.6636 arcsec | N/A | 3.868 / 6.062 us | 0 |
-| `Real_B_fault_9D_3orb_1Hz_ref` | ADCS-Pro | 0.4045 arcsec | Post-9D 0.2912 arcsec | 2.0 s | 4.684 / 8.391 us | 0 |
-| `Real_B_fault_9D_3orb_5s_holdout` | ADCS-Pro | 2.0992 arcsec | Post-9D 0.6391 arcsec | 10.0 s | 3.487 / 7.932 us | 0 |
-| `Real_B_fault_9D_3orb_5s_offtick` | ADCS-Pro | 5,444.95 arcsec | Post-9D 0.6394 arcsec (P95 1.5198") | 14.0 s | 3.461 / 7.893 us | 16 |
-| `Real_C2_Lite_IMU_MAG_synth_CSS` | ADCS-Lite | 3,636.487 arcsec | 3,636.487 arcsec | N/A | 1.817 / 2.755 us | 14 |
-| Synthetic SIL Nominal (3 orb) | ADCS-Pro | 3.4718 arcsec | 0.000964 deg (DOB 0.000126 N*m) | N/A | 7.973 / 16.291 us | 247 |
-| Synthetic SIL Gyroless (3 orb) | ADCS-Pro | 8.5976 arcsec | Post-9D 9.9847 arcsec | 2.0 s | 10.164 / 20.639 us | 190 |
-| Synthetic SIL Nominal (3 orb) | ADCS-Lite | 368.0236 arcsec | 0.102229 deg | N/A | 3.851 / 11.378 us | 0 |
+All three frozen engines interoperate via **byte-identical `168 B` satellite observation / `48 B` epoch structures** and header-only bridges (`0 B` core edits), verified with `-std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic` and `-Wl,--wrap=malloc/calloc/realloc/free`.
 
-- **v1.1.0 Low-Rate ST Gyro FDIR Fix**: Detects sustained gyro faults across low-rate star tracker updates (5 s / 10 s stride) on both on-tick and off-tick fault injections and re-anchors attitude into 9D Gyroless mode (`0.6391"` on-tick / `0.6394"` off-tick post-9D RMS).
-- **Automated Regression Gates**: SIL Phase-3 `12/12 PASS (Pro & Lite)`, Core Unit Regression `8/8 PASS (Pro & Lite)`, SIL pointing RMS `3.78 arcsec`.
-- **Preflight Flight-Sensor Audit**: `SCA1B` vs Pines-IGRF-14/`MAG1B` mean `1.1188 deg`, `MAG1B` norm relative error `0.569%` mean (`0.4%` median, `1.621%` P95), formation range `170.947 km` mean.
+| Component / Stack | Version & ABI | Static SRAM (0-Heap) | `.data` / `.bss` | Max Stack | Exported C99 Symbols | Runtime Latency (x86_64) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **CoreScalar Nav** *(Pro / L1-Lite)* | `v1.4.8` (`0x010402`) | `256 KB` rec. (`187.6 KB` act.) / `64 KB` rec. (`50.6 KB` act.) | `0 B / 0 B` | Bounded | `7` | `25.2–137.0 µs/ep` |
+| **CoreScalar GNSS/INS ESKF** *(Full 49D / Lite 17D)* | `v1.1.2` (`0x010100`) | `100.91 KB` / `32.41 KB` | `0 B / 0 B` | `784 B` | `13` | `15.4–21.0 µs/ep` (`IMU ~1.9 µs`) |
+| **CoreScalar GNSS I/O Add-On** *(UBX/SBF/RTCM3/NMEA)* | `v1.0.0` (`0x010000`) | `73.69 KB` (`75,456 B`) | `0 B / 0 B` | `736 B` | `60` | `6.08–10.28 µs/ep` |
+| **Zero-Sub Standard** (`Add-On + Nav Pro`) | 2-Engine (`cs_io_nav_bridge.h`) | **~`330 KB`** | `0 B / 0 B` | `<= 736 B` | Zero-Copy | `96.0–137.0 µs/ep` |
+| **Zero-Sub Resilient** (`3-Engine Full Suite`) | 3-Engine (`cs_io_suite_bridge.h`) | **~`431 KB`** | `0 B / 0 B` | `<= 784 B` | Zero-Copy | `110.1–208.3 µs/ep` |
 
-![ADCS Real GRACE-FO Flight Replay](docs/adcs/fig1_real_gracefo_adcs_flight.png)
-![ADCS Real GRACE-FO WCET and SRAM](docs/adcs/fig2_real_gracefo_wcet_sram.png)
+---
 
-## 3. Unified GNC Suite v1.1.1 — Three-Regime Cross-Validation (`docs/suite/`)
+## 3. Standalone Engine Performance Benchmarks
 
-| Metric | 2023-06-30 Quiet (Ap=6) | 2024-05-11 G5 Storm (Ap=271) | 2020-09-17 KBR Slew (Ap=2) |
+Each CoreScalar engine can be deployed independently or combined through the zero-copy bridge layer.
+
+### 3.1 CoreScalar Nav v1.4.8 — Standalone GNSS Positioning (`Pro` & `L1-Lite`)
+
+Multi-constellation RTK, PPP, WLS, and Pro-only **bumpless RTK <-> PPP Hybrid handoff** (`CS_NAV_MODE_HYBRID`) with Partial AR and 3-epoch false-fix guards (`0` false fixes across all benchmarks).
+
+#### A. Urban & JammerTest Standalone Verification (`heap = 0`, `NaN = 0`, `False-Fix = 0`)
+
+| Dataset / Scenario | Edition & Mode | Valid Epochs | RTK Fix Rate | False-Fix | 2D RMS | Avg Latency |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `sample_urban_drive` (Rover + Base) | **Nav Pro** (`GROUND_RTK` / `HYBRID`) | `120 / 120` | **`100.0%`** | **`0`** | **`2.2 mm`** (`0.0022 m`) | `61.2–62.1 µs/ep` |
+| `sample_urban_drive` (Rover + Base) | **Nav L1-Lite** (`GROUND_RTK`, 64 KB) | `120 / 120` | **`98.3%`** | **`0`** | **`4.45 cm`** (`0.0445 m`) | **`25.15 µs/ep`** |
+| `sample_urban_drive` (Rover Only) | **Nav Pro** (`GROUND_PPP`) | `120 / 120` | — | **`0`** | **`20.0 cm`** (`0.2000 m`) | `54.30 µs/ep` |
+| `v1.4.8` 35 s Base Outage + NLOS Test | **Nav Pro** (`HYBRID` vs. Pure RTK) | — | Re-Fix `24/24` | **`0`** | **`0.145 m`** *(vs. `0.751 m` RTK)* | Bumpless Handoff |
+| `JammerTest 2024 JT0_clean` | **Nav Pro** (`PPP` / `HYBRID`) | `421 / 421` | — | **`0`** | **`0.4165 m`** | `111.2–114.4 µs/ep` |
+| `JammerTest 2024 JT1_jamming` | **Nav Pro** (`PPP` / `HYBRID`) | `891 / 1,061` | — | **`0`** | **`0.6546 m`** *(Clean `0.39 m`)* | `95.8–98.8 µs/ep` |
+
+#### B. Zero-Base Precise PPP Standalone vs. RTKLIB demo5 (PPC-Dataset 6 Tracks, MGEX Final)
+
+| Track (Zero Base, No IMU) | CoreScalar BRDC PPP | CoreScalar Precise PPP (`183 KB`) | RTKLIB demo5 Precise PPP |
 | :--- | :---: | :---: | :---: |
-| Suite-1A Pro Sat C 3D RMS | 0.0513 m | 0.0547 m | 0.0621 m |
-| Suite-1A Pro Sat D 3D RMS | 0.0550 m | 0.0585 m | 0.0688 m |
-| Suite-1B Coupled C delta vs 1A | -0.0012 mm | +0.0000 mm | +0.0000 mm |
-| Suite-1B Coupled D delta vs 1A | +0.0012 mm | +0.0000 mm | +0.0000 mm |
-| Suite-3 Downstream RTOD C delta | -0.004 mm | +0.0000 mm | +0.0000 mm |
-| Suite-1A No-Attitude Ablation (C) | N/A | N/A | 0.5232 m (8.4x worse) |
-| KBR Slew Window (n=658, ECEF RTN) | N/A | N/A | No-Att 53.37 / 1A 46.75 / 1B 46.74 mm |
-| Suite-2 CNES RTS Sat C / D | 0.0894 / 0.0887 m | 0.1031 / 0.1014 m | 0.0823 / 0.0844 m |
-| Suite-5 Lite GRAPHIC Sat C / D | 0.8347 / 1.1961 m | 0.8695 / 0.8279 m | 0.6008 / 0.5245 m |
-| MAG1B vs IGRF-14 Mean (C / D) | N/A | 1.34 / 2.08 deg | 1.13 / 1.87 deg |
-| ADCS-Pro 24h RMS Sat C / D | 2.8815 / 8.03 arcsec | 1.8647 / 2.5266 arcsec | 16.5399 / 2.2523 arcsec |
-| ADCS-Pro Maneuver Window Only | N/A | N/A | 38.726 arcsec (6,601 epochs) |
-| ADCS-Pro Sensor Rejects (C / D) | N/A | 0 / 3 (of 86,399) | 972 / 0 (of 86,399) |
-| ADCS-Lite 3-orb RMS Sat C / D | 0.9371 / 2.0995 deg | 1.3463 / 2.4354 deg | 1.2321 / 2.0376 deg |
-| Suite-3 FDIR 9D Gyroless RMS | 2.5967 arcsec (overall 2.9838", rej=0) | 5.1606 arcsec (rej=0) | 6.3843 arcsec (pre-slew, rej=0) |
-| Suite-4 Co-Sim Boresight / Att | 4.000 / 2.559 arcsec | 4.249 / 2.560 arcsec | 4.207 / 2.542 arcsec |
-| Suite-4 Occ Torque Spike / Relock | 0.00275 N*m / 0.10 s | 0.00363 N*m / 0.10 s | 0.00369 N*m / 0.10 s |
-| Suite-4 RTOD 0.5s Lever-Arm RMS | 0.00575 mm | 0.00577 mm | 0.00576 mm |
-| OISL LRI1B_Y 2W ON / 1W ON vs OFF | 4.66 / 4.67 vs 8.90 um/s | LRI offline (0 records) | 3.72 / 3.73 vs 4.22 um/s |
+| `nagoya/run1` | P50 `2.29 m` / RMS `10.20 m` | **P50 `0.97 m` / RMS `6.57 m`** (Avail `98.7%`) | P50 `1.14 m` / RMS `11.48 m` (Avail `76.9%`) |
+| `nagoya/run2` | P50 `1.77 m` / RMS `13.95 m` | **P50 `1.07 m` / RMS `7.38 m`** (Avail `99.8%`) | P50 `1.54 m` / RMS `9.50 m` (Avail `65.0%`) |
+| `nagoya/run3` | P50 `2.12 m` / RMS `11.51 m` | **P50 `1.51 m` / RMS `3.25 m`** (Avail `100.0%`) | P50 `1.84 m` / RMS `6.58 m` (Avail `66.5%`) |
+| `tokyo/run1` | P50 `1.91 m` / RMS `5.77 m` | **P50 `0.59 m` / RMS `3.39 m`** (Avail `99.7%`) | P50 `1.32 m` / RMS `12.38 m` (Avail `67.0%`) |
+| `tokyo/run2` | P50 `1.85 m` / RMS `3.80 m` | **P50 `0.42 m` / RMS `2.00 m`** (Avail `99.7%`) | P50 `1.53 m` / RMS `12.11 m` (Avail `86.0%`) |
+| `tokyo/run3` | P50 `1.09 m` / RMS `5.82 m` | **P50 `0.40 m` / RMS `1.19 m`** (Avail `100.0%`) | P50 `1.96 m` / RMS `2.38 m` (Avail `94.8%`) |
 
-Note on 2020-09-17 No-Attitude baselines: 24 h No-Att (0.523 m; maneuver windows 0.529 m) disables both antenna PCO and attitude rotation (att_valid = 0), whereas the 3-way maneuver-window comparison (53.37 mm -> 46.74 mm) retains nominal-nadir PCO and isolates the 3.83 deg dynamic maneuver attitude deviation corrected by SCA1B / coupled ADCS-Pro.
+*CSV: [`benchmarks/nav_standalone_precise_ppp_6tracks.csv`](benchmarks/nav_standalone_precise_ppp_6tracks.csv)*
 
-### Test Conditions & Transparent Limitations
-- **OISL Doppler Margin**: Using `1064.5 nm` optical wavelength, `2023-06-30` post-processed `GNI1B` truth 2-Way ON RMS is `4.6646 um/s` while real-time LEO RTOD coupled range-rate RMS is `3,178.98 um/s` (`2.99 kHz` Doppler shift). On `2020-09-17`, primary `LRI1B_Y` (`qualflg == 00000000`) `GNI1B` truth 2-Way ON RMS is `3.7248 um/s`, while `S1A Oracle` coupled range-rate RMS is `1,410.57 um/s` (`1.33 kHz` Doppler shift)—both well within MHz-class optical acquisition bandwidths.
-- **Data Availability Disclosures**: On `2024-05-11`, official backup products (`cnt23136_backup`, `cnt23140_backup`) were used because primary `cnt23136.sp3.gz` returned HTTP 404, and `LRI1B_Y` recorded 0 epochs (instrument offline). On `2023-06-30`, `VGN1B` files were absent from the GFZ archive, and the Lite ADCS profile uses a simulated `0.5 deg` CSS sun vector (0% SCA1B).
-- **Mid-Slew FDIR Boundary (`2020-09-17`)**: Pre-slew Suite-3 FDIR (`0..16,980 s`) holds `6.3843 arcsec` (`rej=0`). During the active KBR calibration slew (`18,000..34,980 s`), `st_stride=5` (0.2 Hz ST) yields `619.71 arcsec` overall / `735.96 arcsec` gyroless (`switch=10.00 s, rejects=300`), while `st_stride=1` (1 Hz ST) improves to `403.00 arcsec` overall / `478.65 arcsec` gyroless (`switch=2.00 s, rejects=465`).
-- **Static SRAM vs Host Harness**: Reported SRAM figures (`144.59 KB` Pro / `51.71 KB` Lite) reflect the 3 frozen flight-engine static arenas excluding test-harness file-I/O buffers.
+---
 
-![Unified GNC Suite 24h Integrated](docs/suite/fig1_gnc_suite_24h_integrated.png)
-![Unified GNC Suite Co-Sim SRAM and WCET](docs/suite/fig2_gnc_suite_cosim_sram_wcet.png)
-![Unified GNC Suite Extreme Storm and Slew](docs/suite/fig3_gnc_suite_extreme_storm_slew.png)
+### 3.2 CoreScalar GNSS/INS ESKF v1.1.2 — Standalone Anti-Jamming & Anti-Spoofing
+
+Matrix-free 100–400 Hz strapdown mechanization + dual-profile Bierman $UDU^T$ / Joseph scalar ESKF (`32.41 KB` Lite 17D / `100.91 KB` Full 49D) + 4-layer integrity guards (receiver `±1 ms` clock-reset absorption, LCDD stealth ramp detector, time-scaled CUSUM, atomic rollback) + **v1.1.2 5-layer kinematic WLS re-acquisition FSM** + 4 platform presets (`LAND`, `UAV_MULTI`, `UAV_FIXED`, `UAV_MINIMAL`).
+
+![Standalone ESKF v1.1.2 JammerTest 2024 & PPC Recovery](docs/charts/fig3_eskf_v112_jammertest_and_ppc.png)
+
+#### A. Norway JammerTest 2024 Electronic Warfare Suite (`24/24` `final_mode = 3` Recovery, `0 B` Heap)
+
+| Scenario | Unprotected Peak 2D (`2E_IO_ESKF`) | ESKF `UAV_MINIMAL` Peak 2D | Standalone v1.1.2 Clean / End 2D | Kinematic Re-Anchor | `max \|\|Bierman - Joseph\|\|` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `JT0_clean` | `—` | `—` | **`0.84 m` / `0.77 m`** | `0` | `2.11e-09 m` |
+| `JT1_jamming` (0.2 µW -> 50 W) | `5,107.8 m` | **`41.2 m`** *(**142x** vs. `5,852.9 m`, Rec `1.47 m`)* | **`0.85 m` / `1.61 m`** (`tgd1`: `2.06 m`) | `1 (@ 783.00 s)` | `7.70e-07 m` |
+| `JT2_spoof_jump` (`-43 ms` jump) | `101,004.6 m` *(End `193,673 m`)* | **`64.8 m`** *(End `3.94 m`)* | **`5.13 m` / `3.93 m`** | `1 (@ 1196.84 s)` | `3.76e-07 m` |
+| `JT3_spoof_route` (Coherent route) | `1,256,922.8 m` | **`135.4 m`** | **`3.05 m` / `264.38 m`** | **`0` (Blocked)** | `7.50e-09 m` |
+| `JT4_meaconing` (1 W replay) | `3,436.8 m` | **`469.8 m`** | **`0.56 m` / `466.73 m`** | **`0` (Blocked)** | `5.10e-07 m` |
+
+#### B. PPC-Dataset 6-Track Scenario C Regression (`v1.1.1 -> v1.1.2`)
+
+- **Attack Detection Rate:** C1 (Step) `6/6`, C2 (Stealth Ramp) `6/6`, C3 (Jamming) `6/6` (**100%**).
+- **False Re-Anchors During Active Spoofing:** **`0` across all 6 tracks**.
+- **Tokyo Urban Canyon Recovery Improvement:** `tokyo/run1` **`-37.5%`** (`508.4 -> 317.5 m`), `tokyo/run2` **`-94.5%`** (`19,280.9 -> 1,052.6 m`), `tokyo/run3` **`-94.4%`** (`27,880.4 -> 1,553.8 m`).
+- *CSVs: [`benchmarks/eskf_v112_jammertest_2024_summary.csv`](benchmarks/eskf_v112_jammertest_2024_summary.csv), [`benchmarks/eskf_v112_ppc_6track_regression.csv`](benchmarks/eskf_v112_ppc_6track_regression.csv)*
+
+---
+
+### 3.3 CoreScalar GNSS I/O Add-On v1.0.0 — Standalone Front-End & Dual-Antenna Anti-Spoofing
+
+All-in-one `73.69 KB` (`75,456 B`) pure C99 multi-protocol stream framer (`UBX`, `SBF`, `RTCM 10403.3`, `NMEA $xxHDT`), 5-constellation broadcast ephemeris engine (141 Keplerian + 28 GLONASS RK4), **3-to-2 anti-jam band failover**, half-cycle/LLI carrier masking, and **dual-antenna baseline anti-spoofing controller**.
+
+![Standalone Add-On v1.0.0 Raw .ubx & Unified SRAM Footprint](docs/charts/fig4_addon_v100_raw_ubx_and_footprint.png)
+
+#### A. Real u-blox ZED-F9P Raw `.ubx` Direct Byte-Stream Ingestion (`84.55 MB`, `0 B` Heap, `0` NaNs)
+
+| Raw `.ubx` Log (Zenodo JammerTest) | Size (MB) | UBX Frames | `RXM-RAWX` Epochs | Live `SFRBX` Ephem. | `MON-RF` Alerts | Anti-Jam Band Failovers | Half-Cycle Masks | Avg Speed |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1.6.4` Jamming | `19.13` | `23,294` | `6,627` | `37` | `1` | **`4,638`** | **`779`** | **`9.55 µs/ep`** |
+| `2.1.3 / 2.1.2` Spoof Jump | `42.96` | `60,023` | `18,355` | `45` | `214` | **`28,406`** | **`481`** | **`6.08 µs/ep`** |
+| `3.1.1 / 3.1.2` Meaconing | `22.46` | `28,179` | `8,165` | `55` | `17` | **`6,700`** | **`2,145`** | **`10.28 µs/ep`** |
+| **Total** | **`84.55`** | **`111,496`** | **`33,147`** | **`137`** | **`232`** | **`39,744`** | **`3,405`** | **`6.08–10.28 µs/ep`** |
+
+#### B. Dual-Antenna Anti-Spoofing Baseline Integrity Gate (`1.00 m ± 0.15 m`)
+
+- **Nominal Baseline `1.00 m` (`90.00 deg`):** `CS_IO_OK (0)` -> emits true-North heading `90.00 deg`.
+- **Single-Transmitter Spoofing Collapse (`0.30 m`) / Stretch (`2.40 m`):** Immediately returns **`CS_IO_ERR_REJECTED (-8)`** and invalidates the heading slot (`valid = 0`, strict Fail-Safe — never reuses stale heading).
+- **Recovery (`1.02 m`, `0.00 deg`):** Immediate `CS_IO_OK (0)` lock with `heap_calls = 0`.
+- *CSV: [`benchmarks/addon_v100_raw_ubx_84mb_summary.csv`](benchmarks/addon_v100_raw_ubx_84mb_summary.csv)*
+
+---
+
+### 3.4 Multi-Engine 4-Combo Integration Summary (`0 B` Core Edits, `0 B` Heap)
+
+| Benchmark Suite | `2E_IO_ESKF` (Add-On + ESKF) | `2E_IO_NAV` (Add-On + Nav) | `2E_ESKF_NAV` (ESKF + Nav) | `3E_SUITE` (Full 3-Engine) |
+| :--- | :---: | :---: | :---: | :---: |
+| **JammerTest 2024 Latency** | `19.9–29.6 µs/ep` | `69.7–111.2 µs/ep` | `73.3–118.9 µs/ep` | `80.1–132.5 µs/ep` |
+| **PPC Tokyo 3-Track Clean 2D RMS** | `2.85–6.32 m` | `3.58–27.61 m` | `2.83–6.29 m` | **`2.82–6.30 m`** |
+| **PPC 6-Track Large False-Fix (`>50 cm`)** | — | `0` | `0` | **`0`** |
+| **PPC Attack C `C3` RTK/PPP Suppression** | — | — | `0/10` *(no RF bridge)* | **`10/10` (100% on all 6 tracks)** |
+
+---
 
 ## 4. Repository Structure
-- `include/` — Public black-box C99 ABI headers (`cs_leo.h`, `cs_oisl.h`, `cs_adcs.h`, `cs_adcs_gnc_bridge.h`)
-- `examples/` — Quickstart integration harnesses (`gnc_suite_quickstart.c`, `quickstart_leo_c99.c`, `quickstart_oisl_c99.c`, `adcs_quickstart.c`, `CMakeLists.txt`)
-- `docs/leo_oisl/` — Standalone LEO RTOD v1.1.0 & OISL v1.0.0 benchmark JSONs (5 files) and `fig1`–`fig4` PNGs
-- `docs/adcs/` — Standalone ADCS v1.1.0 benchmark JSONs (2 files) and flight/SIL/WCET PNGs (4 files)
-- `docs/suite/` — Unified GNC Suite v1.1.1 JSON reports (4 files) and `fig1`–`fig3` PNGs
-- `docs/BENCHMARK_METHODOLOGY.md`, `docs/SECURITY_AND_EVALUATION.md` — Verification methodology and security evaluation policies
 
-## 5. Quickstart Build / Link
-Place licensed CoreScalar binary libraries (`libcs_leo_pro`, `libcs_adcs_pro`, `libcs_oisl`) under `./lib/` and compile the public quickstart harness with either `Makefile` or `examples/CMakeLists.txt`:
+- [`README.md`](README.md) / [`README_KR.md`](README_KR.md) — Unified English & Korean overview (Zero-Subscription lead + Standalone engine benchmarks)
+- [`include/cs_nav.h`](include/cs_nav.h) — Frozen public C99 ABI header for CoreScalar Nav v1.4.8
+- [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md) / [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md) — Next-gen E6/L6 hardware BOM, 8-region free augmentation guide, existing fleet migration, and 0–5 min convergence behavior
+- [`docs/STANDALONE_ENGINES.md`](docs/STANDALONE_ENGINES.md) — Detailed technical specifications & ABI overview for Nav v1.4.8, ESKF v1.1.2, and Add-On v1.0.0
+- [`docs/EVALUATION_REQUEST.md`](docs/EVALUATION_REQUEST.md) — Encrypted evaluation binary SDK request procedure
+- [`docs/charts/`](docs/charts/) — 300 DPI verification charts (`fig1`–`fig4`)
+- [`benchmarks/`](benchmarks/) — Verified real-world CSV datasets & detailed Zero-Base benchmark report
+- [`examples/zero_sub_suite_quickstart.c`](examples/zero_sub_suite_quickstart.c) — Zero-heap C99 integration skeleton
+- [`LICENSE`](LICENSE) & [`SHA256SUMS.txt`](SHA256SUMS.txt) — Proprietary evaluation license and file integrity manifest
 
-```bash
-make        # builds build/gnc_suite_quickstart using C99 (-std=c99 -O3 -fno-fast-math)
-make clean  # removes build/
-```
+---
 
-Engine binaries are not distributed in this public repository; contact CoreScalar Inc. for evaluation binaries under written license.
+## 5. Contact & Commercial Licensing
 
-## 6. Legal, Proprietary & Patent Notice
-**Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.**
-
-This repository contains documentation, benchmark reports, charts, and public interface headers solely for non-commercial technical evaluation and interoperability reference. Engine source code is not publicly released and is provided strictly in binary form under a separate written license agreement. Commercial use, redistribution, modification, derivative works, reverse engineering, decompilation, disassembly, and algorithm extraction are strictly prohibited. The technologies and architectures described herein are **Patent Pending** (Republic of Korea).
+- **Company:** CoreScalar Inc. (Republic of Korea) — *NVIDIA Inception Program Member*
+- **Email:** `k.jung@corescalar.com`
+- **Website:** https://corescalar.com
+- **ORCID:** https://orcid.org/0009-0007-7283-2083
+- **IP Notice:** Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.

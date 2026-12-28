@@ -1,0 +1,5 @@
+raw_ubx_scenario,size_mb,ubx_frames,rxm_rawx_epochs,live_sfrbx_ephem,mon_rf_alerts,band_failovers_3to2,half_cycle_masks,avg_us_per_epoch,heap_calls,nan_inf
+1.6.4_Jamming,19.13,23294,6627,37,1,4638,779,9.55,0,0
+2.1.3_2.1.2_Spoof_Jump,42.96,60023,18355,45,214,28406,481,6.08,0,0
+3.1.1_3.1.2_Meaconing,22.46,28179,8165,55,17,6700,2145,10.28,0,0
+TOTAL,84.55,111496,33147,137,232,39744,3405,6.08-10.28,0,0
