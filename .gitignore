@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+
+# Evaluation SDK binaries & keys (never commit)
+lib/
+*.7z
+*.enc
+*.key
+*.lic
+
+# Raw flight datasets
+data/
+*.bin
+*.pos
+*.sp3
+*.clk
+*.atx
+*.rnx
+*.gfc
+__pycache__/
+.DS_Store
