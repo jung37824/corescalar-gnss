@@ -59,7 +59,7 @@ CoreScalar는 **무료 위성 보정 신호(Galileo HAS E6-B · QZSS MADOCA-PPP 
 - **투명성 고지:**
   1. **대상 시장 경계:** 개활지 1~5 cm 고정밀 측량용 RTK 대체는 대상에서 제외합니다(일본 QZSS CLAS 무료 cm급 또는 무료 공공 NTRIP 가능 지역 제외).
   2. **나고야 협곡 4중 게이트 특성:** `nagoya/run1–3` 극심 도심 협곡에서는 단독 ESKF 표류 시 보수적 15 m 4중 게이트가 1 Hz PPP 채택률을 `14.54–45.82%`(도쿄 `61.03–77.50%`)로 제한해 `3-Engine` RMS가 `Add-On + Nav Pro`보다 높게 나타났습니다.
-  3. **초기 수렴 구간(0~5분):** 최종 15~30 cm 안착까지 2~5분이 소요되나 **측위 공백이 아닙니다.** 전원 인가 직후 `0~30초` `1.0~2.0 m`(방송궤도력/SBAS) -> `30초~1분` `0.5~1.2 m`(유료 DGNSS 수준) -> `1~2분` `0.3~0.6 m`로 점진 수렴하며, `tokyo/run2` Warm Start 실측에서는 `10초` 만에 `0.50 m`, `56초`에 `0.30 m`에 도달했습니다.
+  3. **초기 수렴 구간(0-5분):** 최종 15-30 cm 안착까지 2-5분이 소요되나 **측위 공백이 아닙니다.** 전원 인가 직후 `0-30초` `1.0-2.0 m`(방송궤도력/SBAS) -> `30초-1분` `0.5-1.2 m`(유료 DGNSS 수준) -> `1-2분` `0.3-0.6 m`로 점진 수렴하며, `tokyo/run2` Warm Start 실측에서는 `10초` 만에 `0.50 m`, `56초`에 `0.30 m`에 도달했습니다.
   4. **차기 하드웨어·권역별 무료 보정 가이드:** E6/L6 전대역 모듈(`ZED-X20P`, `mosaic-X5/G5`, `UM980/UM982`, `LG290P`) 및 현행 모델별 즉시 전환안은 [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md)(글로벌 8개 권역표는 [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md))를 참고하십시오.
 
 ---
