@@ -191,5 +191,4 @@ CoreScalar는 **무료 위성 보정 신호(Galileo HAS E6-B · QZSS MADOCA-PPP 
 - **개발사:** 주식회사 코어스칼라 (CoreScalar Inc., 대표이사 정기만) — *NVIDIA Inception Program 회원사*
 - **이메일:** `k.jung@corescalar.com`
 - **웹사이트:** https://corescalar.com
-- **ORCID:** https://orcid.org/0009-0007-7283-2083
 - **권리 고지:** Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.
