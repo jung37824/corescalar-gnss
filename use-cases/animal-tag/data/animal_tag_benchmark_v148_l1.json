@@ -1,0 +1,694 @@
+{
+  "benchmark": "CoreScalar Nav v1.4.8 L1-Lite Animal Tag & Virtual Fence OEM Benchmark",
+  "transparency_footnote": "Note: RF On-Time and accuracy are based on real RINEX (PPC-Dataset Urban-to-Canopy Proxy) and synthetic stress tests; battery life is a datasheet-current-coupled SIL model (Hardware-Modeled Energy). Warm/Hot Start assumption: cached/predicted ephemeris available (true Cold Start requires ~30 s broadcast ephemeris acquisition). Li-SOCl₂ practical shelf-life cap: 10 yr.",
+  "warm_hot_start_assumption": "Cached/predicted ephemeris available; true Cold Start requires ~30 s physical broadcast ephemeris acquisition.",
+  "t1_real_rinex_burst": {
+    "tracks": {
+      "nagoya/run1": 51,
+      "nagoya/run2": 63,
+      "nagoya/run3": 35,
+      "tokyo/run1": 80,
+      "tokyo/run2": 61,
+      "tokyo/run3": 102
+    },
+    "total_bursts": 392,
+    "solvers": {
+      "l1_ppp_full": {
+        "label": "CoreScalar L1-Lite Burst-PPP (Full)",
+        "total_bursts": 392,
+        "curve_by_elapsed_s": {
+          "1": {
+            "n": 389,
+            "p50_m": 1.673,
+            "p95_m": 18.717,
+            "max_m": 102.258,
+            "hit_lt5m_pct": 83.55,
+            "hit_lt10m_pct": 91.0,
+            "spike_gt20m_pct": 4.37
+          },
+          "2": {
+            "n": 391,
+            "p50_m": 1.696,
+            "p95_m": 18.778,
+            "max_m": 103.832,
+            "hit_lt5m_pct": 84.14,
+            "hit_lt10m_pct": 90.54,
+            "spike_gt20m_pct": 4.35
+          },
+          "3": {
+            "n": 391,
+            "p50_m": 1.688,
+            "p95_m": 18.31,
+            "max_m": 103.761,
+            "hit_lt5m_pct": 84.65,
+            "hit_lt10m_pct": 91.05,
+            "spike_gt20m_pct": 4.09
+          },
+          "5": {
+            "n": 391,
+            "p50_m": 1.671,
+            "p95_m": 17.335,
+            "max_m": 103.423,
+            "hit_lt5m_pct": 86.19,
+            "hit_lt10m_pct": 91.3,
+            "spike_gt20m_pct": 4.09
+          },
+          "8": {
+            "n": 389,
+            "p50_m": 1.63,
+            "p95_m": 15.704,
+            "max_m": 85.927,
+            "hit_lt5m_pct": 86.38,
+            "hit_lt10m_pct": 92.29,
+            "spike_gt20m_pct": 3.6
+          },
+          "10": {
+            "n": 390,
+            "p50_m": 1.632,
+            "p95_m": 15.142,
+            "max_m": 89.385,
+            "hit_lt5m_pct": 87.44,
+            "hit_lt10m_pct": 92.56,
+            "spike_gt20m_pct": 3.85
+          },
+          "15": {
+            "n": 389,
+            "p50_m": 1.564,
+            "p95_m": 15.017,
+            "max_m": 92.157,
+            "hit_lt5m_pct": 88.95,
+            "hit_lt10m_pct": 92.8,
+            "spike_gt20m_pct": 3.6
+          },
+          "20": {
+            "n": 390,
+            "p50_m": 1.547,
+            "p95_m": 12.819,
+            "max_m": 94.87,
+            "hit_lt5m_pct": 88.97,
+            "hit_lt10m_pct": 93.59,
+            "spike_gt20m_pct": 3.08
+          }
+        },
+        "early_cutoff": {
+          "gate": "sats_used >= 5, rms_code_m <= 6.0 (PDOP=0 in PPP mode)",
+          "mean_rf_on_time_s": 1.26,
+          "median_rf_on_time_s": 1.0,
+          "retry_rate_pct": 0.51,
+          "cutoff_p50_m": 1.66,
+          "cutoff_p95_m": 19.381,
+          "cutoff_spike_gt20m_pct": 4.34
+        },
+        "mean_x86_cpu_us_per_epoch": 66.33
+      },
+      "l1_wls_full": {
+        "label": "CoreScalar L1-Lite WLS (Full)",
+        "total_bursts": 392,
+        "curve_by_elapsed_s": {
+          "1": {
+            "n": 390,
+            "p50_m": 1.674,
+            "p95_m": 18.586,
+            "max_m": 102.312,
+            "hit_lt5m_pct": 83.33,
+            "hit_lt10m_pct": 89.23,
+            "spike_gt20m_pct": 4.36
+          },
+          "2": {
+            "n": 391,
+            "p50_m": 1.687,
+            "p95_m": 21.047,
+            "max_m": 106.522,
+            "hit_lt5m_pct": 82.86,
+            "hit_lt10m_pct": 90.03,
+            "spike_gt20m_pct": 5.63
+          },
+          "3": {
+            "n": 390,
+            "p50_m": 1.703,
+            "p95_m": 20.469,
+            "max_m": 101.772,
+            "hit_lt5m_pct": 85.38,
+            "hit_lt10m_pct": 90.51,
+            "spike_gt20m_pct": 5.38
+          },
+          "5": {
+            "n": 385,
+            "p50_m": 1.648,
+            "p95_m": 15.086,
+            "max_m": 63.201,
+            "hit_lt5m_pct": 86.49,
+            "hit_lt10m_pct": 92.73,
+            "spike_gt20m_pct": 3.12
+          },
+          "8": {
+            "n": 386,
+            "p50_m": 1.676,
+            "p95_m": 14.636,
+            "max_m": 74.673,
+            "hit_lt5m_pct": 85.49,
+            "hit_lt10m_pct": 91.45,
+            "spike_gt20m_pct": 3.89
+          },
+          "10": {
+            "n": 386,
+            "p50_m": 1.613,
+            "p95_m": 16.294,
+            "max_m": 75.034,
+            "hit_lt5m_pct": 86.01,
+            "hit_lt10m_pct": 90.93,
+            "spike_gt20m_pct": 4.66
+          },
+          "15": {
+            "n": 386,
+            "p50_m": 1.661,
+            "p95_m": 20.717,
+            "max_m": 66.929,
+            "hit_lt5m_pct": 86.01,
+            "hit_lt10m_pct": 90.16,
+            "spike_gt20m_pct": 5.18
+          },
+          "20": {
+            "n": 387,
+            "p50_m": 1.675,
+            "p95_m": 15.964,
+            "max_m": 80.513,
+            "hit_lt5m_pct": 83.46,
+            "hit_lt10m_pct": 91.21,
+            "spike_gt20m_pct": 4.13
+          }
+        },
+        "early_cutoff": {
+          "gate": "sats_used >= 5, pdop <= 5.0, rms_code_m <= 6.0",
+          "mean_rf_on_time_s": 1.36,
+          "median_rf_on_time_s": 1.0,
+          "retry_rate_pct": 0.77,
+          "cutoff_p50_m": 1.678,
+          "cutoff_p95_m": 18.808,
+          "cutoff_spike_gt20m_pct": 4.34
+        },
+        "mean_x86_cpu_us_per_epoch": 68.89
+      },
+      "l1_wls_no_igg3": {
+        "label": "CoreScalar L1-Lite WLS (no IGG-III)",
+        "total_bursts": 392,
+        "curve_by_elapsed_s": {
+          "1": {
+            "n": 373,
+            "p50_m": 1.93,
+            "p95_m": 20.973,
+            "max_m": 66.146,
+            "hit_lt5m_pct": 72.39,
+            "hit_lt10m_pct": 84.45,
+            "spike_gt20m_pct": 5.63
+          },
+          "2": {
+            "n": 371,
+            "p50_m": 1.88,
+            "p95_m": 21.816,
+            "max_m": 67.756,
+            "hit_lt5m_pct": 72.24,
+            "hit_lt10m_pct": 86.79,
+            "spike_gt20m_pct": 5.39
+          },
+          "3": {
+            "n": 370,
+            "p50_m": 1.873,
+            "p95_m": 20.506,
+            "max_m": 69.666,
+            "hit_lt5m_pct": 74.32,
+            "hit_lt10m_pct": 84.86,
+            "spike_gt20m_pct": 5.41
+          },
+          "5": {
+            "n": 368,
+            "p50_m": 1.835,
+            "p95_m": 21.772,
+            "max_m": 78.181,
+            "hit_lt5m_pct": 73.37,
+            "hit_lt10m_pct": 84.78,
+            "spike_gt20m_pct": 5.71
+          },
+          "8": {
+            "n": 366,
+            "p50_m": 1.898,
+            "p95_m": 19.682,
+            "max_m": 74.673,
+            "hit_lt5m_pct": 71.58,
+            "hit_lt10m_pct": 83.88,
+            "spike_gt20m_pct": 5.19
+          },
+          "10": {
+            "n": 372,
+            "p50_m": 1.899,
+            "p95_m": 22.54,
+            "max_m": 96.208,
+            "hit_lt5m_pct": 69.62,
+            "hit_lt10m_pct": 83.33,
+            "spike_gt20m_pct": 6.72
+          },
+          "15": {
+            "n": 371,
+            "p50_m": 1.959,
+            "p95_m": 21.826,
+            "max_m": 101.781,
+            "hit_lt5m_pct": 73.58,
+            "hit_lt10m_pct": 84.64,
+            "spike_gt20m_pct": 6.47
+          },
+          "20": {
+            "n": 375,
+            "p50_m": 1.986,
+            "p95_m": 24.728,
+            "max_m": 64.415,
+            "hit_lt5m_pct": 71.47,
+            "hit_lt10m_pct": 84.27,
+            "spike_gt20m_pct": 5.87
+          }
+        },
+        "early_cutoff": {
+          "gate": "sats_used >= 5, pdop <= 5.0, rms_code_m <= 6.0",
+          "mean_rf_on_time_s": 5.76,
+          "median_rf_on_time_s": 1.0,
+          "retry_rate_pct": 16.58,
+          "cutoff_p50_m": 1.906,
+          "cutoff_p95_m": 22.993,
+          "cutoff_spike_gt20m_pct": 6.15
+        },
+        "mean_x86_cpu_us_per_epoch": 28.42
+      },
+      "rtklib_l1_single": {
+        "label": "RTKLIB demo5 b34 (L1 Single, fwd)",
+        "total_bursts": 392,
+        "curve_by_elapsed_s": {
+          "1": {
+            "n": 391,
+            "p50_m": 4.597,
+            "p95_m": 45.414,
+            "max_m": 106.576,
+            "hit_lt5m_pct": 51.66,
+            "hit_lt10m_pct": 68.29,
+            "spike_gt20m_pct": 15.09
+          },
+          "2": {
+            "n": 391,
+            "p50_m": 4.203,
+            "p95_m": 44.838,
+            "max_m": 103.741,
+            "hit_lt5m_pct": 51.66,
+            "hit_lt10m_pct": 70.59,
+            "spike_gt20m_pct": 14.32
+          },
+          "3": {
+            "n": 391,
+            "p50_m": 4.162,
+            "p95_m": 46.564,
+            "max_m": 88.771,
+            "hit_lt5m_pct": 55.24,
+            "hit_lt10m_pct": 72.63,
+            "spike_gt20m_pct": 13.55
+          },
+          "5": {
+            "n": 390,
+            "p50_m": 4.557,
+            "p95_m": 43.345,
+            "max_m": 123.335,
+            "hit_lt5m_pct": 51.03,
+            "hit_lt10m_pct": 68.97,
+            "spike_gt20m_pct": 13.59
+          },
+          "8": {
+            "n": 389,
+            "p50_m": 5.477,
+            "p95_m": 48.803,
+            "max_m": 105.692,
+            "hit_lt5m_pct": 48.84,
+            "hit_lt10m_pct": 66.07,
+            "spike_gt20m_pct": 14.91
+          },
+          "10": {
+            "n": 390,
+            "p50_m": 4.903,
+            "p95_m": 43.491,
+            "max_m": 92.713,
+            "hit_lt5m_pct": 50.51,
+            "hit_lt10m_pct": 68.72,
+            "spike_gt20m_pct": 15.13
+          },
+          "15": {
+            "n": 389,
+            "p50_m": 4.857,
+            "p95_m": 39.965,
+            "max_m": 131.66,
+            "hit_lt5m_pct": 50.13,
+            "hit_lt10m_pct": 69.41,
+            "spike_gt20m_pct": 15.42
+          },
+          "20": {
+            "n": 391,
+            "p50_m": 4.95,
+            "p95_m": 40.812,
+            "max_m": 1116.728,
+            "hit_lt5m_pct": 50.13,
+            "hit_lt10m_pct": 67.52,
+            "spike_gt20m_pct": 15.86
+          }
+        },
+        "early_cutoff": {
+          "gate": "sats_used >= 5 proxy (no PDOP/RMS in xyz)",
+          "mean_rf_on_time_s": 1.005,
+          "median_rf_on_time_s": 1.0,
+          "retry_rate_pct": 0.0,
+          "cutoff_p50_m": 4.505,
+          "cutoff_p95_m": 45.333,
+          "cutoff_spike_gt20m_pct": 15.05,
+          "quality_gate_available": false
+        },
+        "mean_x86_cpu_us_per_epoch": null
+      }
+    }
+  },
+  "t2_synthetic_stress": {
+    "s2a_canopy": {
+      "l1_ppp_full": {
+        "n_bursts": 200,
+        "t5_p50_m": 2.528,
+        "t5_p95_m": 8.978,
+        "t5_lt10m_pct": 95.5,
+        "t5_gt20m_spike_pct": 1.0,
+        "t10_p50_m": 2.301,
+        "t10_p95_m": 9.732,
+        "t10_lt10m_pct": 95.0,
+        "t10_gt20m_spike_pct": 1.0,
+        "curve_p50_by_s": {
+          "1": 3.349,
+          "2": 2.983,
+          "3": 2.811,
+          "4": 2.675,
+          "5": 2.528,
+          "6": 2.395,
+          "7": 2.399,
+          "8": 2.462,
+          "9": 2.357,
+          "10": 2.301
+        }
+      },
+      "l1_wls_full": {
+        "n_bursts": 198,
+        "t5_p50_m": 2.395,
+        "t5_p95_m": 8.861,
+        "t5_lt10m_pct": 95.96,
+        "t5_gt20m_spike_pct": 1.01,
+        "t10_p50_m": 3.021,
+        "t10_p95_m": 10.682,
+        "t10_lt10m_pct": 94.0,
+        "t10_gt20m_spike_pct": 1.5,
+        "curve_p50_by_s": {
+          "1": 3.356,
+          "2": 3.063,
+          "3": 2.978,
+          "4": 2.878,
+          "5": 2.395,
+          "6": 3.106,
+          "7": 2.84,
+          "8": 2.919,
+          "9": 3.055,
+          "10": 3.021
+        }
+      },
+      "l1_wls_no_igg3": {
+        "n_bursts": 200,
+        "t5_p50_m": 3.615,
+        "t5_p95_m": 10.199,
+        "t5_lt10m_pct": 93.5,
+        "t5_gt20m_spike_pct": 1.5,
+        "t10_p50_m": 4.258,
+        "t10_p95_m": 11.297,
+        "t10_lt10m_pct": 91.0,
+        "t10_gt20m_spike_pct": 1.0,
+        "curve_p50_by_s": {
+          "1": 4.202,
+          "2": 3.931,
+          "3": 4.015,
+          "4": 4.041,
+          "5": 3.615,
+          "6": 3.955,
+          "7": 4.259,
+          "8": 3.803,
+          "9": 4.421,
+          "10": 4.258
+        }
+      }
+    },
+    "s2b_vfence": {
+      "l1_ppp_full": {
+        "duration_s": 1800,
+        "p50_m": 1.2,
+        "p95_m": 2.122,
+        "max_m": 3.331,
+        "false_shock_rate_gt5m_pct": 0.0,
+        "false_shock_count": 0,
+        "nlos_p50_m": 1.177,
+        "nlos_p95_m": 2.503,
+        "nlos_false_shock_pct": 0.0
+      },
+      "l1_wls_full": {
+        "duration_s": 1800,
+        "p50_m": 1.796,
+        "p95_m": 3.774,
+        "max_m": 6.821,
+        "false_shock_rate_gt5m_pct": 0.78,
+        "false_shock_count": 14,
+        "nlos_p50_m": 1.849,
+        "nlos_p95_m": 3.719,
+        "nlos_false_shock_pct": 1.67
+      },
+      "l1_wls_no_igg3": {
+        "duration_s": 1800,
+        "p50_m": 1.801,
+        "p95_m": 3.769,
+        "max_m": 5.787,
+        "false_shock_rate_gt5m_pct": 0.67,
+        "false_shock_count": 12,
+        "nlos_p50_m": 1.953,
+        "nlos_p95_m": 3.912,
+        "nlos_false_shock_pct": 1.67
+      }
+    }
+  },
+  "t3_battery_sil_model": {
+    "shelf_life_cap_years": 10.0,
+    "model_inputs": {
+      "cs_solve_rf_on_time_s": 1.26,
+      "cs_retry_rate_pct": 0.51,
+      "cs_solve_effective_s": 1.2664,
+      "cs_hotstart_acq_s": 2.5,
+      "cs_effective_rf_on_time_s": 3.766,
+      "legacy_fixed_rf_on_time_s": 20.0,
+      "m4f_cpu_ms_per_epoch_x100_scaled": 6.633,
+      "cpu_mas_per_fix_2_epochs": 0.06633,
+      "i_rf_low_ma": 12.0,
+      "i_rf_legacy_ma": 22.0,
+      "i_cpu_m4f_ma": 5.0,
+      "i_sleep_ma": 0.015,
+      "i_vhf_ma": 0.25,
+      "target_3yr_days": 1095.75,
+      "shelf_life_cap_years": 10.0
+    },
+    "profiles": [
+      {
+        "id": "ats_w500_aa",
+        "name": "ATS W500 Class (1x AA)",
+        "cap_mah_usable": 2000.0,
+        "fixes_per_day": 3,
+        "vhf_h_per_day": 8.0,
+        "tx_mas_per_day": 0.0,
+        "cs_l1_12ma_mah_day": 2.3977,
+        "cs_l1_12ma_days": 834.1,
+        "cs_l1_12ma_years": 2.28,
+        "cs_l1_12ma_years_capped": 2.28,
+        "display_life_label": "2.28 yr",
+        "leg_20s_12ma_days": 781.3,
+        "leg_20s_12ma_years": 2.14,
+        "leg_20s_22ma_days": 733.6,
+        "leg_20s_22ma_years": 2.01,
+        "life_gain_vs_20s_12ma_x": 1.07,
+        "life_gain_vs_20s_22ma_x": 1.14,
+        "max_daily_fixes_3yr_cs_12ma": null,
+        "max_daily_fixes_3yr_leg_22ma": null,
+        "max_daily_fixes_3yr_note": "N/A (VHF 8h/d + sleep base drain caps max life at 2.32 yr)"
+      },
+      {
+        "id": "lotek_litetrack_330_24",
+        "name": "Lotek LiteTrack 330 (1C, 24/d)",
+        "cap_mah_usable": 6000.0,
+        "fixes_per_day": 24,
+        "vhf_h_per_day": 2.0,
+        "tx_mas_per_day": 480.0,
+        "cs_l1_12ma_mah_day": 1.2947,
+        "cs_l1_12ma_days": 4634.2,
+        "cs_l1_12ma_years": 12.69,
+        "cs_l1_12ma_years_capped": 10.0,
+        "display_life_label": ">10 yr (calc. 12.69 yr)",
+        "leg_20s_12ma_days": 2315.4,
+        "leg_20s_12ma_years": 6.34,
+        "leg_20s_22ma_days": 1528.8,
+        "leg_20s_22ma_years": 4.19,
+        "life_gain_vs_20s_12ma_x": 2.0,
+        "life_gain_vs_20s_22ma_x": 3.03,
+        "max_daily_fixes_3yr_cs_12ma": 254,
+        "max_daily_fixes_3yr_leg_22ma": 36
+      },
+      {
+        "id": "lotek_litetrack_330_144",
+        "name": "Lotek LiteTrack 330 (1C, 144/d)",
+        "cap_mah_usable": 6000.0,
+        "fixes_per_day": 144,
+        "vhf_h_per_day": 2.0,
+        "tx_mas_per_day": 2880.0,
+        "cs_l1_12ma_mah_day": 3.4683,
+        "cs_l1_12ma_days": 1730.0,
+        "cs_l1_12ma_years": 4.74,
+        "cs_l1_12ma_years_capped": 4.74,
+        "display_life_label": "4.74 yr",
+        "leg_20s_12ma_days": 533.4,
+        "leg_20s_12ma_years": 1.46,
+        "leg_20s_22ma_days": 311.7,
+        "leg_20s_22ma_years": 0.85,
+        "life_gain_vs_20s_12ma_x": 3.24,
+        "life_gain_vs_20s_22ma_x": 5.55,
+        "max_daily_fixes_3yr_cs_12ma": 254,
+        "max_daily_fixes_3yr_leg_22ma": 36
+      },
+      {
+        "id": "g5md_vertex_1d",
+        "name": "G5M-D / VERTEX Class (1D, 72/d)",
+        "cap_mah_usable": 13600.0,
+        "fixes_per_day": 72,
+        "vhf_h_per_day": 4.0,
+        "tx_mas_per_day": 1440.0,
+        "cs_l1_12ma_mah_day": 2.6641,
+        "cs_l1_12ma_days": 5104.8,
+        "cs_l1_12ma_years": 13.98,
+        "cs_l1_12ma_years_capped": 10.0,
+        "display_life_label": ">10 yr (calc. 13.98 yr)",
+        "leg_20s_12ma_days": 2075.1,
+        "leg_20s_12ma_years": 5.68,
+        "leg_20s_22ma_days": 1288.6,
+        "leg_20s_22ma_years": 3.53,
+        "life_gain_vs_20s_12ma_x": 2.46,
+        "life_gain_vs_20s_22ma_x": 3.96,
+        "max_daily_fixes_3yr_cs_12ma": 610,
+        "max_daily_fixes_3yr_leg_22ma": 86
+      },
+      {
+        "id": "livestock_vfence_1800",
+        "name": "Livestock V-Fence (1,800 mAh, 288/d)",
+        "cap_mah_usable": 1800.0,
+        "fixes_per_day": 288,
+        "vhf_h_per_day": 0.0,
+        "tx_mas_per_day": 1728.0,
+        "cs_l1_12ma_mah_day": 4.4566,
+        "cs_l1_12ma_days": 403.9,
+        "cs_l1_12ma_years": 1.11,
+        "cs_l1_12ma_years_capped": 1.11,
+        "display_life_label": "1.11 yr",
+        "leg_20s_12ma_days": 89.9,
+        "leg_20s_12ma_years": 0.25,
+        "leg_20s_22ma_days": 50.0,
+        "leg_20s_22ma_years": 0.14,
+        "life_gain_vs_20s_12ma_x": 4.49,
+        "life_gain_vs_20s_22ma_x": 8.08,
+        "max_daily_fixes_3yr_cs_12ma": 90,
+        "max_daily_fixes_3yr_leg_22ma": 10
+      }
+    ]
+  },
+  "t4_onboard_vs_cloud_tx": {
+    "battery_usable_mah": 6000.0,
+    "fixes_per_day": 24,
+    "rf_on_time_s": 4.0,
+    "raw_snapshot_cloud": {
+      "bytes_per_fix": 120,
+      "tx_per_day": 24.0,
+      "rf_mas_day": 1152.0,
+      "tx_mas_day": 4800.0,
+      "cpu_mas_day": 0.0,
+      "sleep_mas_day": 1294.56,
+      "total_mah_day": 2.0129,
+      "battery_days": 2980.7,
+      "battery_years": 8.16,
+      "battery_years_capped": 8.16,
+      "display_life_label": "8.16 yr"
+    },
+    "corescalar_onboard_batch": {
+      "bytes_per_fix": 10,
+      "tx_per_day": 2.4,
+      "rf_mas_day": 1152.0,
+      "tx_mas_day": 480.0,
+      "cpu_mas_day": 3.1838,
+      "sleep_mas_day": 1294.56,
+      "total_mah_day": 0.8138,
+      "battery_days": 7372.7,
+      "battery_years": 20.19,
+      "battery_years_capped": 10.0,
+      "display_life_label": ">10 yr (calc. 20.19 yr)"
+    },
+    "tx_energy_reduction_pct": 90.0,
+    "battery_life_multiplier_x": 2.47,
+    "shelf_life_cap_years": 10.0
+  },
+  "t5_resource_security_audit": {
+    "abi_version": "0x010402",
+    "static_sram_bytes": 51840,
+    "static_sram_kb": 50.62,
+    "heap_alloc_bytes": 0,
+    "exported_symbol_count": 7,
+    "exported_symbols": [
+      "cs_nav_default_config",
+      "cs_nav_get_abi_version",
+      "cs_nav_get_diagnostics",
+      "cs_nav_init",
+      "cs_nav_reset",
+      "cs_nav_step_epoch",
+      "cs_nav_workspace_size"
+    ],
+    "undefined_heap_symbols": [],
+    "linked_shared_libs": [
+      "libm.so.6",
+      "libc.so.6"
+    ],
+    "links_libstdcpp": false,
+    "frozen_file_integrity": {
+      "libcs_nav_l1.so": {
+        "bytes": 157800,
+        "sha256": "029d019a2255c66fc2612172e9c13be86334a552bb9ad2a77d428d2a7b99d807"
+      },
+      "libcs_nav_l1_static.a": {
+        "bytes": 209306,
+        "sha256": "bf261fccb6a6f3af01664c307e83733d60dd31fdcfcb02e17be142a7c83aac25"
+      },
+      "cs_nav.h": {
+        "bytes": 6344,
+        "sha256": "8cdd8dfcbcde72d8ff400226426f9d6a1fe459a3f2ab9309dee2a3bdc55dda78"
+      }
+    },
+    "rf_to_cpu_energy_ratio": {
+      "rf_current_ma": 12.0,
+      "rf_effective_on_time_s": 3.766,
+      "rf_energy_mas_per_burst": 45.2,
+      "cpu_m4f_current_ma": 5.0,
+      "cpu_m4f_ms_per_epoch": 6.633,
+      "cpu_energy_mas_per_burst": 0.0663,
+      "ratio_rf_over_cpu": 681.4,
+      "cpu_overhead_pct_of_rf": 0.15,
+      "solve_window_only_1_26s": {
+        "rf_energy_mas": 15.12,
+        "ratio_rf_over_cpu": 228.0,
+        "cpu_overhead_pct_of_rf": 0.44
+      },
+      "passes_cpu_overhead_lt_0_5pct_gate": true,
+      "gate_spec": "CPU compute energy < 0.5% of RF burst energy"
+    }
+  }
+}

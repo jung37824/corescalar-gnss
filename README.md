@@ -11,21 +11,22 @@ Developed by **CoreScalar Inc.** *(NVIDIA Inception Program Member)* | Patent Pe
 [![Zero-Sub Wins](https://img.shields.io/badge/Zero--Sub%20vs%20Paid-6%2F6%20Tracks%20Won-brightgreen.svg)](#1-zero-subscription-0-vs-paid-corrections--real-world-benchmark)
 [![Availability](https://img.shields.io/badge/Urban%20Availability-100.0%25-brightgreen.svg)](#1-zero-subscription-0-vs-paid-corrections--real-world-benchmark)
 [![Anti-Jamming](https://img.shields.io/badge/Attack%20C%20C3%20Suppression-100%25%20(60%2F60)-blue.svg)](#32-corescalar-gnssins-eskf-v112--standalone-anti-jamming--anti-spoofing)
+[![Animal Tag](https://img.shields.io/badge/L1--Lite%20Animal%20Tag-50.6%20KB%20%7C%200.00%25%20False%20Shock-blue.svg)](#13-ultra-low-power-use-case--animal-tag--livestock-virtual-fence-nav-v148-l1-lite)
 
 > **Public Benchmark, Architecture & ABI Repository:**
-> CoreScalar's core algorithms and parsers are proprietary, patent-pending OEM software. **No internal source code (`src/*`) or compiled binaries are hosted here.** This repository publishes verified real-world benchmarks (PPC-Dataset 6 urban tracks, Norway JammerTest 2024 EW suite, real 84.55 MB u-blox ZED-F9P `.ubx` logs), 300 DPI charts, OEM zero-subscription hardware guides, public C99 ABI headers, and integration skeletons. Qualified engineering teams may request a **serialized, AES-256 encrypted evaluation binary SDK** at **`k.jung@corescalar.com`** — see [`docs/EVALUATION_REQUEST.md`](docs/EVALUATION_REQUEST.md).
+> CoreScalar's core algorithms and parsers are proprietary, patent-pending OEM software. **No internal source code (`src/*`) or compiled binaries are hosted here.** This repository publishes verified real-world benchmarks (PPC-Dataset 6 urban tracks, Norway JammerTest 2024 EW suite, real 84.55 MB u-blox ZED-F9P `.ubx` logs, and ultra-low-power animal-tag / virtual-fence benchmarks), 300 DPI charts, OEM zero-subscription hardware guides, public C99 ABI headers, and integration skeletons. Qualified engineering teams may request a **serialized, AES-256 encrypted evaluation binary SDK** at **`k.jung@corescalar.com`** — see [`docs/EVALUATION_REQUEST.md`](docs/EVALUATION_REQUEST.md).
 
 ---
 
 ## Why Zero-Subscription ($0) GNSS Navigation?
 
-Outside of specialized **1–5 cm survey-grade RTK** applications, commercial fleet trackers, micromobility vehicles, delivery/patrol robots, and industrial UAVs pay recurring monthly fees for **basic paid correction services (DGNSS or commercial global PPP/SSR)** and **cellular data plans** solely because standard GPS (3–5 m open-sky / 10–30 m urban) is inadequate.
+Outside of specialized **1–5 cm survey-grade RTK** applications, commercial fleet trackers, micromobility vehicles, wildlife/livestock tags, delivery/patrol robots, and industrial UAVs pay recurring monthly fees for **basic paid correction services (DGNSS or commercial global PPP/SSR)** and **cellular data plans** solely because standard GPS (3–5 m open-sky / 10–30 m urban) is inadequate.
 
-CoreScalar combines **free-to-air satellite augmentation** (**Galileo HAS E6-B**, **QZSS MADOCA-PPP L6E / CLAS L6D**, **SouthPAN**, **regional SBAS**) with three frozen, zero-heap pure C99 on-device engines:
+CoreScalar combines **free-to-air satellite augmentation** (**Galileo HAS E6-B**, **QZSS MADOCA-PPP L6E / CLAS L6D**, **SouthPAN**, **regional SBAS/KASS**) with three frozen, zero-heap pure C99 on-device engines:
 
 1. **Zero Recurring Subscription & Optional Zero Cellular BOM:** Achieve **15–30 cm open-sky** and **sub-meter to ~1.5 m urban** accuracy with **$0 correction fees** and no mandatory cellular correction modem.
 2. **100% Urban Availability & Overpass Spike Suppression:** Beat paid standalone DGNSS/PPP on **6/6 real urban driving tracks**, eliminating the 5–35% urban dropouts and 40–199 m overpass spikes typical of standalone GNSS receivers.
-3. **Deterministic Embedded Footprint & Anti-Jamming Safety:** Runs directly on existing host MCUs (**106–437 KB static SRAM**, **0 B dynamic heap**, **0 B `.data/.bss`**, zero `libstdc++`, max stack `<= 784 B`) with built-in jamming/spoofing defense and dual-antenna `-8` Fail-Safe gating.
+3. **Deterministic Embedded Footprint & Anti-Jamming Safety:** Runs directly on existing host MCUs (**32.4–431 KB static SRAM** depending on tier: `50.6 KB` L1-Lite standalone up to `~431 KB` 3-Engine Full Suite; **0 B dynamic heap**, **0 B `.data/.bss`**, zero `libstdc++`, max stack `<= 784 B`) with built-in jamming/spoofing defense and dual-antenna `-8` Fail-Safe gating.
 
 ---
 
@@ -45,7 +46,7 @@ Evaluated on the public **PPC-Dataset** (6 real urban-to-open-sky driving tracks
 | **Paid Final PPP** (`RTKLIB Final PPP`, noiseless) | **Paid** | `65.0–94.8%` | `1.14–1.96 m` | `2.38–12.38 m` | `152.2 m / 199.5 m` | Typical paid global PPP/SSR standalone |
 | **Paid RTK Standalone Ref.** (`2E_IO_NAV`, base) | **Paid** | Fix `5.2–38.5%`* | `0.27–1.13 m` | `3.58–27.61 m` | `—` | Urban dropout ref. *(1–5 cm survey RTK excluded)* |
 | **CoreScalar $0 Standard** (`Add-On + Nav Pro`, IMU-less) | **$0** | **`100.0%`** | **`0.53–1.31 m`** *(mean 0.93 m)* | **`1.50–8.73 m`** *(mean 4.60 m)* | `160.0 m / 42.8 m` | **Wins 6/6 tracks vs. Paid DGNSS & Paid PPP** |
-| **CoreScalar $0 Resilient** (`3-Engine Suite`, 6-axis IMU) | **$0** | **`100.0%`** | `0.61–12.95 m` *(Tokyo 0.61–1.56 m)* | Tokyo **`1.58–5.12 m`** *(Nagoya 11.5–26.6 m)* | **`9.45 m / 11.87 m`** | **Best Tokyo spike suppression · C3 Jam 10/10 (100%)** |
+| **CoreScalar $0 Resilient** (`3-Engine Suite`, 6-axis IMU) | **$0** | **`100.0%`** | `0.61–12.95 m` *(Tokyo 0.61–1.56 m)* | Tokyo **`1.58–5.12 m`** *(Nagoya 11.5–26.6 m)* | **`9.45 m / 11.87 m`** | **Best Tokyo spike suppression · C3 Jam 60/60 (10/10 per track)** |
 
 *\*Note: `PAID_RTK_STANDALONE_REF` reports `RTK-Fixed %` (`5.19–38.52%`), not total output availability. Full 49-row CSV in [`benchmarks/ppc_6track_paid_vs_zerobase_summary.csv`](benchmarks/ppc_6track_paid_vs_zerobase_summary.csv) and full report in [`benchmarks/paid_vs_zerobase_benchmark_report.md`](benchmarks/paid_vs_zerobase_benchmark_report.md).*
 
@@ -53,8 +54,8 @@ Evaluated on the public **PPC-Dataset** (6 real urban-to-open-sky driving tracks
 
 ### 1.2 Two-Track OEM Product Positioning & Honest Disclosures
 
-- **Track A — General Telematics & Mobility (`Add-On + Nav Pro`, ~336 KB SRAM, IMU-less):** Wins **6/6 tracks** against both `PAID_DGNSS` and `PAID_PPP` with **100% availability** and `0.53–1.31 m` P50 (`0.43–0.44 m` open-sky on `tokyo/run2`). Ideal for trackers, shared micromobility, and existing boards without an IMU.
-- **Track B — Urban Overpass & Anti-Jamming Resilience (`3-Engine Full Suite`, ~437 KB SRAM, 6-axis IMU):** Cuts `tokyo/run2` worst-case spike from `199.5 m` (Paid PPP) / `42.8 m` (GNSS-only) down to **`11.87 m`** (`tokyo/run1`: `593.6 m / 160.0 m -> 9.45 m`) and suppresses **10/10 (100%)** Attack C `C3` jamming epochs on all 6 tracks.
+- **Track A — General Telematics & Mobility (`Add-On + Nav Pro`, ~330 KB rec. / ~257 KB act. SRAM, IMU-less):** Wins **6/6 tracks** against both `PAID_DGNSS` and `PAID_PPP` with **100% availability** and `0.53–1.31 m` 6-track P50 (`0.42–0.44 m` in open-sky segments on `tokyo/run2` under noiseless Precise PPP). Ideal for trackers, shared micromobility, and existing boards without an IMU.
+- **Track B — Urban Overpass & Anti-Jamming Resilience (`3-Engine Full Suite`, ~431 KB rec. / ~358 KB act. SRAM, 6-axis IMU):** Cuts `tokyo/run2` worst-case spike from `199.5 m` (Paid PPP) / `42.8 m` (GNSS-only) down to **`11.87 m`** (`tokyo/run1`: `593.6 m / 160.0 m -> 9.45 m`) and suppresses **60/60 (10/10 per track, 100%)** Attack C `C3` jamming epochs across all 6 tracks.
 - **Optional Dual-Antenna (`CS_ZERO_2ANT`):** Engineered for **static/low-speed true-North Yaw lock** and **instant `-8` Fail-Safe spoofing rejection**, not universal open-sky absolute error reduction (`tokyo/run3` improved `5.12 -> 4.69 m`, while `nagoya/run2` regressed `26.63 -> 44.66 m`; calibrated IMU boresight required).
 - **Transparent Engineering Disclosures:**
   1. **Market Boundary:** Explicitly excludes replacing 1–5 cm open-sky survey/geodetic RTK subscriptions (except in Japan via free QZSS CLAS or regions with verified free public NTRIP).
@@ -62,19 +63,32 @@ Evaluated on the public **PPC-Dataset** (6 real urban-to-open-sky driving tracks
   3. **Initial Convergence (0–5 min):** Free satellite SSR requires ~2–5 min to reach 15–30 cm steady state, but **outputs continuously from t = 0 s**: `0–30 s` (`1.0–2.0 m` broadcast/SBAS) -> `30 s–1 min` (`0.5–1.2 m`, paid DGNSS class) -> `1–2 min` (`0.3–0.6 m`). On `tokyo/run2` Warm Start, `CS_ZERO_NAV_ONLY` reached `0.50 m` in `10 s` and `0.30 m` at `56 s`.
   4. **Pre-EVK Archive Baseline:** Benchmark uses CODE MGEX archive SP3/CLK/OSB + `igs20.atx` PCO + phase wind-up with real-time SISRE noise injection (not live RF E6/L6 broadcasts). See [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md) for next-gen E6/L6 hardware BOMs (`ZED-X20P`, `mosaic-X5/G5`, `UM980/UM982`, `LG290P`) and 8-region free augmentation maps.
 
+### 1.3 Ultra-Low-Power Use Case — Animal Tag & Livestock Virtual Fence (`Nav v1.4.8 L1-Lite`)
+
+For battery-constrained wildlife collars, livestock virtual-fence tags, and intermittent-burst IoT trackers running on L1-only chips and Cortex-M4F MCUs (**`50.62 KB` / `51,840 B` static SRAM**, **`0 B` heap**, zero cellular correction fees), see the dedicated benchmark folder: **[`use-cases/animal-tag/`](use-cases/animal-tag/README.md)** ([한국어](use-cases/animal-tag/README_KR.md)).
+
+| Evaluation Suite (`Nav v1.4.8 L1-Lite`, `50.62 KB` SRAM) | CoreScalar `L1-Lite` Result | Baseline / Reference | Engineering Takeaway |
+| :--- | :---: | :---: | :--- |
+| **T1. Real RINEX Intermittent Burst Cutoff** *(392 bursts, 6 tracks)* | P50 **`1.67 m`** @ 5 s, `<10 m`: **`91.3%`**, Mean RF **`1.26 s`**, `>20 m` spike `4.3%` | RTKLIB L1 Single: P50 `4.56 m`, `<10 m`: `69.0%`, `>20 m` spike `15.1%` | Quality-gated early RF cutoff cuts RF on-time while suppressing `>20 m` spikes |
+| **T2. Livestock Virtual Fence + NLOS Stress** *(1,800 s, +25 m NLOS)* | **CS Burst-PPP:** P50 **`1.20 m`**, P95 **`2.12 m`**, Max **`3.33 m`**, False Shock **`0.00%`** | Single-epoch WLS: `0.67–0.78%` false shock (`1.67%` under NLOS) | Zero false shocks across 1,800 s grazing 3 m inside boundary |
+| **T3. Hardware-Modeled Tag Battery Life** *(3.77 s eff. Hot-Start RF, 10-yr cap)* | LiteTrack 330 (1C, 144/d): **`4.74 yr`** · V-Fence (1,800 mAh, 288/d): **`1.11 yr`** | Legacy 20 s (12 / 22 mA): `1.46 / 0.85 yr` · V-Fence: `0.25 / 0.14 yr` | **3.2–8.1× modeled battery extension** (capped at 10-yr Li-SOCl₂ shelf life) |
+| **T4/T5. Onboard Batch TX & RF:CPU Energy Audit** | **`-90.0%` TX energy** (`10 B` vs. `120 B` cloud snapshot) · **RF:CPU = `681:1`** | CPU overhead **`0.15%`** of 3.77 s RF (`< 0.5%` gate PASS) | Eliminates raw-snapshot uplink bloat with negligible MCU compute cost |
+
+*\*Transparency Note: RF on-time and accuracy are measured on real RINEX (PPC-Dataset proxy) and synthetic canopy/virtual-fence stress tests; battery life is a datasheet-current-coupled SIL model assuming Warm/Hot Start (cached/predicted ephemeris; true Cold Start requires ~30 s broadcast acquisition) with a practical 10-year Li-SOCl₂ shelf-life cap.*
+
 ---
 
 ## 2. Unified 3-Engine Architecture & Memory Footprint
 
-All three frozen engines interoperate via **byte-identical `168 B` satellite observation / `48 B` epoch structures** and header-only bridges (`0 B` core edits), verified with `-std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic` and `-Wl,--wrap=malloc/calloc/realloc/free`.
+All three frozen engines interoperate via **byte-identical `168 B` satellite observation / `48 B` epoch structures** and header-only bridges (`0 B` core edits), verified with `-std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic` and `-Wl,--wrap=malloc/calloc/realloc/free`. *(All KB figures below use binary KiB = 1,024 B.)*
 
-| Component / Stack | Version & ABI | Static SRAM (0-Heap) | `.data` / `.bss` | Max Stack | Exported C99 Symbols | Runtime Latency (x86_64) |
+| Component / Stack | Version & ABI | Static SRAM (0-Heap, KiB) | `.data` / `.bss` | Max Stack | Exported C99 Symbols | Runtime Latency (x86_64) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **CoreScalar Nav** *(Pro / L1-Lite)* | `v1.4.8` (`0x010402`) | `256 KB` rec. (`187.6 KB` act.) / `64 KB` rec. (`50.6 KB` act.) | `0 B / 0 B` | Bounded | `7` | `25.2–137.0 µs/ep` |
-| **CoreScalar GNSS/INS ESKF** *(Full 49D / Lite 17D)* | `v1.1.2` (`0x010100`) | `100.91 KB` / `32.41 KB` | `0 B / 0 B` | `784 B` | `13` | `15.4–21.0 µs/ep` (`IMU ~1.9 µs`) |
+| **CoreScalar Nav** *(Pro / L1-Lite)* | `v1.4.8` (`0x010402`) | `256 KB` rec. (`183.3 KB` / `187,648 B` act.) / `64 KB` rec. (`50.6 KB` / `51,840 B` act.) | `0 B / 0 B` | Bounded | `7` | `25.2–137.0 µs/ep` |
+| **CoreScalar GNSS/INS ESKF** *(Full 49D / Lite 17D)* | `v1.1.2` (`0x010100`) | `100.91 KB` (`103,328 B`) / `32.41 KB` (`33,192 B`) | `0 B / 0 B` | `784 B` | `13` | `15.4–21.0 µs/ep` (`IMU ~1.9 µs`) |
 | **CoreScalar GNSS I/O Add-On** *(UBX/SBF/RTCM3/NMEA)* | `v1.0.0` (`0x010000`) | `73.69 KB` (`75,456 B`) | `0 B / 0 B` | `736 B` | `60` | `6.08–10.28 µs/ep` |
-| **Zero-Sub Standard** (`Add-On + Nav Pro`) | 2-Engine (`cs_io_nav_bridge.h`) | **~`330 KB`** | `0 B / 0 B` | `<= 736 B` | Zero-Copy | `96.0–137.0 µs/ep` |
-| **Zero-Sub Resilient** (`3-Engine Full Suite`) | 3-Engine (`cs_io_suite_bridge.h`) | **~`431 KB`** | `0 B / 0 B` | `<= 784 B` | Zero-Copy | `110.1–208.3 µs/ep` |
+| **Zero-Sub Standard** (`Add-On + Nav Pro`) | 2-Engine (`cs_io_nav_bridge.h`) | **~`330 KB`** rec. *(~`257 KB` act.)* | `0 B / 0 B` | `<= 736 B` | Zero-Copy | `96.0–137.0 µs/ep` |
+| **Zero-Sub Resilient** (`3-Engine Full Suite`) | 3-Engine (`cs_io_suite_bridge.h`) | **~`431 KB`** rec. *(~`358 KB` act.)* | `0 B / 0 B` | `<= 784 B` | Zero-Copy | `110.1–208.3 µs/ep` |
 
 ---
 
@@ -91,7 +105,7 @@ Multi-constellation RTK, PPP, WLS, and Pro-only **bumpless RTK <-> PPP Hybrid ha
 | Dataset / Scenario | Edition & Mode | Valid Epochs | RTK Fix Rate | False-Fix | 2D RMS | Avg Latency |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `sample_urban_drive` (Rover + Base) | **Nav Pro** (`GROUND_RTK` / `HYBRID`) | `120 / 120` | **`100.0%`** | **`0`** | **`2.2 mm`** (`0.0022 m`) | `61.2–62.1 µs/ep` |
-| `sample_urban_drive` (Rover + Base) | **Nav L1-Lite** (`GROUND_RTK`, 64 KB) | `120 / 120` | **`98.3%`** | **`0`** | **`4.45 cm`** (`0.0445 m`) | **`25.15 µs/ep`** |
+| `sample_urban_drive` (Rover + Base) | **Nav L1-Lite** (`GROUND_RTK`, `50.6 KB` act.) | `120 / 120` | **`98.3%`** | **`0`** | **`4.45 cm`** (`0.0445 m`) | **`25.15 µs/ep`** |
 | `sample_urban_drive` (Rover Only) | **Nav Pro** (`GROUND_PPP`) | `120 / 120` | — | **`0`** | **`20.0 cm`** (`0.2000 m`) | `54.30 µs/ep` |
 | `v1.4.8` 35 s Base Outage + NLOS Test | **Nav Pro** (`HYBRID` vs. Pure RTK) | — | Re-Fix `24/24` | **`0`** | **`0.145 m`** *(vs. `0.751 m` RTK)* | Bumpless Handoff |
 | `JammerTest 2024 JT0_clean` | **Nav Pro** (`PPP` / `HYBRID`) | `421 / 421` | — | **`0`** | **`0.4165 m`** | `111.2–114.4 µs/ep` |
@@ -99,7 +113,7 @@ Multi-constellation RTK, PPP, WLS, and Pro-only **bumpless RTK <-> PPP Hybrid ha
 
 #### B. Zero-Base Precise PPP Standalone vs. RTKLIB demo5 (PPC-Dataset 6 Tracks, MGEX Final)
 
-| Track (Zero Base, No IMU) | CoreScalar BRDC PPP | CoreScalar Precise PPP (`183 KB`) | RTKLIB demo5 Precise PPP |
+| Track (Zero Base, No IMU) | CoreScalar BRDC PPP | CoreScalar Precise PPP (`183.3 KB` act.) | RTKLIB demo5 Precise PPP |
 | :--- | :---: | :---: | :---: |
 | `nagoya/run1` | P50 `2.29 m` / RMS `10.20 m` | **P50 `0.97 m` / RMS `6.57 m`** (Avail `98.7%`) | P50 `1.14 m` / RMS `11.48 m` (Avail `76.9%`) |
 | `nagoya/run2` | P50 `1.77 m` / RMS `13.95 m` | **P50 `1.07 m` / RMS `7.38 m`** (Avail `99.8%`) | P50 `1.54 m` / RMS `9.50 m` (Avail `65.0%`) |
@@ -120,13 +134,16 @@ Matrix-free 100–400 Hz strapdown mechanization + dual-profile Bierman $UDU^T$ 
 
 #### A. Norway JammerTest 2024 Electronic Warfare Suite (`24/24` `final_mode = 3` Recovery, `0 B` Heap)
 
-| Scenario | Unprotected Peak 2D (`2E_IO_ESKF`) | ESKF `UAV_MINIMAL` Peak 2D | Standalone v1.1.2 Clean / End 2D | Kinematic Re-Anchor | `max \|\|Bierman - Joseph\|\|` |
+| Scenario | Unprotected `2E_IO_ESKF` *(Attack-Window Peak / End)* | Protected `UAV_MINIMAL` Peak 2D | Standalone `core_bierman` *(Clean / End 2D)* | Kinematic Re-Anchor (`core_bierman`) | `max \|\|Bierman - Joseph\|\|` |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `JT0_clean` | `—` | `—` | **`0.84 m` / `0.77 m`** | `0` | `2.11e-09 m` |
-| `JT1_jamming` (0.2 µW -> 50 W) | `5,107.8 m` | **`41.2 m`** *(**142x** vs. `5,852.9 m`, Rec `1.47 m`)* | **`0.85 m` / `1.61 m`** (`tgd1`: `2.06 m`) | `1 (@ 783.00 s)` | `7.70e-07 m` |
-| `JT2_spoof_jump` (`-43 ms` jump) | `101,004.6 m` *(End `193,673 m`)* | **`64.8 m`** *(End `3.94 m`)* | **`5.13 m` / `3.93 m`** | `1 (@ 1196.84 s)` | `3.76e-07 m` |
-| `JT3_spoof_route` (Coherent route) | `1,256,922.8 m` | **`135.4 m`** | **`3.05 m` / `264.38 m`** | **`0` (Blocked)** | `7.50e-09 m` |
-| `JT4_meaconing` (1 W replay) | `3,436.8 m` | **`469.8 m`** | **`0.56 m` / `466.73 m`** | **`0` (Blocked)** | `5.10e-07 m` |
+| `JT1_direct` (Jamming 0.2 µW -> 50 W) | `5,107.8 m` | **`41.2 m`** *(**124×** vs. `5,107.8 m` 2E; **142×** vs. `5,852.9 m` unprot. standalone; Rec `1.47 m`)* | **`0.85 m` / `1.61 m`** | `0` | `7.70e-07 m` |
+| `JT1_tgd1` (Jamming + TGD1) | `—` | `—` | **`1.83 m` / `2.06 m`** | `1 (@ 783.00 s)` | `1.10e-07 m` |
+| `JT2_spoof_jump` (`-43 ms` jump) | `101,004.6 m` *(Post-attack End `193,673 m`)* | **`64.8 m`** *(End `3.94 m`)* | **`5.13 m` / `3.93 m`** | `1 (@ 1196.84 s)` | `3.76e-07 m` |
+| `JT3_spoof_route` (Coherent route) | `1,256,922.8 m` | **`135.4 m`** *(UAV_MINIMAL)* | **`3.05 m` / `264.38 m`** *(unaided INS)* | **`0` (Blocked)** | `7.50e-09 m` |
+| `JT4_meaconing` (1 W replay) | `3,436.8 m` | **`469.8 m`** | **`0.56 m` / `466.73 m`** *(unaided INS)* | **`0` (Blocked)** | `5.10e-07 m` |
+
+*\*Note: `UAV_MINIMAL` column reports protected peak 2D error under the drone preset; `Standalone core_bierman` reports clean-segment and end-of-run 2D error under unaided pure-inertial coasting (where `JT3`/`JT4` remain actively blocked without re-anchoring).*
 
 #### B. PPC-Dataset 6-Track Scenario C Regression (`v1.1.1 -> v1.1.2`)
 
@@ -163,19 +180,22 @@ All-in-one `73.69 KB` (`75,456 B`) pure C99 multi-protocol stream framer (`UBX`,
 
 ### 3.4 Multi-Engine 4-Combo Integration Summary (`0 B` Core Edits, `0 B` Heap)
 
-| Benchmark Suite | `2E_IO_ESKF` (Add-On + ESKF) | `2E_IO_NAV` (Add-On + Nav) | `2E_ESKF_NAV` (ESKF + Nav) | `3E_SUITE` (Full 3-Engine) |
+*Baseline note: Table below reflects the broadcast/RTK (`BRDC + base`) multi-engine integration regression suite (distinct from the Section 1 zero-base SSR-PPP benchmark).*
+
+| Benchmark Suite (Broadcast / RTK Integration Baseline) | `2E_IO_ESKF` (Add-On + ESKF) | `2E_IO_NAV` (Add-On + Nav) | `2E_ESKF_NAV` (ESKF + Nav) | `3E_SUITE` (Full 3-Engine) |
 | :--- | :---: | :---: | :---: | :---: |
 | **JammerTest 2024 Latency** | `19.9–29.6 µs/ep` | `69.7–111.2 µs/ep` | `73.3–118.9 µs/ep` | `80.1–132.5 µs/ep` |
-| **PPC Tokyo 3-Track Clean 2D RMS** | `2.85–6.32 m` | `3.58–27.61 m` | `2.83–6.29 m` | **`2.82–6.30 m`** |
+| **PPC Tokyo 3-Track Clean 2D RMS** *(BRDC/RTK)* | `2.85–6.32 m` | `3.58–27.61 m` *(run2–run1)* | `2.83–6.29 m` | **`2.82–6.30 m`** |
 | **PPC 6-Track Large False-Fix (`>50 cm`)** | — | `0` | `0` | **`0`** |
-| **PPC Attack C `C3` RTK/PPP Suppression** | — | — | `0/10` *(no RF bridge)* | **`10/10` (100% on all 6 tracks)** |
+| **PPC Attack C `C3` RTK/PPP Suppression** | — | — | `0/10` *(no RF bridge)* | **`60/60` (`10/10` on all 6 tracks)** |
 
 ---
 
 ## 4. Repository Structure
 
-- [`README.md`](README.md) / [`README_KR.md`](README_KR.md) — Unified English & Korean overview (Zero-Subscription lead + Standalone engine benchmarks)
-- [`include/cs_nav.h`](include/cs_nav.h) — Frozen public C99 ABI header for CoreScalar Nav v1.4.8
+- [`README.md`](README.md) / [`README_KR.md`](README_KR.md) — Unified English & Korean overview (Zero-Subscription lead + Animal-Tag use case + Standalone engine benchmarks)
+- [`use-cases/animal-tag/`](use-cases/animal-tag/README.md) — Ultra-low-power animal-tag & livestock virtual-fence benchmark (`Nav v1.4.8 L1-Lite`, `50.6 KB` SRAM), JSON logs, and 300 DPI charts (`fig1`–`fig4`)
+- [`include/cs_nav.h`](include/cs_nav.h) — Frozen public C99 ABI header for CoreScalar Nav v1.4.8 *(ESKF, I/O Add-On, and zero-copy bridge headers are provided in the encrypted Evaluation SDK)*
 - [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE.md) / [`docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md`](docs/ZERO_SUBSCRIPTION_OEM_GUIDE_KR.md) — Next-gen E6/L6 hardware BOM, 8-region free augmentation guide, existing fleet migration, and 0–5 min convergence behavior
 - [`docs/STANDALONE_ENGINES.md`](docs/STANDALONE_ENGINES.md) — Detailed technical specifications & ABI overview for Nav v1.4.8, ESKF v1.1.2, and Add-On v1.0.0
 - [`docs/EVALUATION_REQUEST.md`](docs/EVALUATION_REQUEST.md) — Encrypted evaluation binary SDK request procedure
@@ -186,9 +206,13 @@ All-in-one `73.69 KB` (`75,456 B`) pure C99 multi-protocol stream framer (`UBX`,
 
 ---
 
-## 5. Contact & Commercial Licensing
+## 5. Contact, Commercial Licensing & Legal Notice
 
-- **Company:** CoreScalar Inc. (Republic of Korea) — *NVIDIA Inception Program Member*
-- **Email:** `k.jung@corescalar.com`
-- **Website:** https://corescalar.com
-- **IP Notice:** Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.
+- **Company:** CoreScalar Inc. *(NVIDIA Inception Program Member)*, Sejong-si, Republic of Korea
+- **Technical Evaluation & Licensing Contact:** **`k.jung@corescalar.com`**
+- **Website:** [https://corescalar.com](https://corescalar.com)
+- **All Rights Reserved / Proprietary Notice:** All documentation, benchmark reports, charts, and public interface headers in this repository are provided strictly for technical evaluation and integration reference only. Commercial use, redistribution, modification, and creation of derivative works are strictly prohibited without prior written authorization from CoreScalar Inc. No open-source license (MIT, Apache-2.0, BSD, GPL, etc.) is granted.
+- **Binary-Only & No Reverse Engineering:** Core engine source code is not disclosed. Software engines are provided solely as target-specific binaries under a separate written agreement. Reverse engineering, decompilation, disassembly, and algorithm extraction are strictly prohibited.
+- **Patent Pending:** Technologies and architectures described in this repository are the subject of pending patent applications in the Republic of Korea (Patent Pending).
+
+**Copyright © 2026 CoreScalar Inc. All Rights Reserved. Patent Pending.**
